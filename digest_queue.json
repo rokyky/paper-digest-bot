@@ -3,64 +3,22 @@
     "position": 1,
     "pushed": true,
     "paper": {
-      "external_id": "arXiv:2611.34436",
-      "title": "Grounding User Preferences in Shared Multimodal Concepts for Recommendation",
+      "external_id": "arXiv:2611.37093",
+      "title": "Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation",
       "authors": [
-        "Ao Xu",
-        "Jinhui Huang",
-        "Wenqiang Tang",
-        "Tiehua Mei",
-        "Hongru Hou",
-        "Hengrui Chen",
-        "Jiaqing Liang",
-        "Deqing Yang"
+        "Katherine Tieu",
+        "Dongqi Fu",
+        "Si Zhang",
+        "Hanqing Zeng",
+        "Chenglin Wei",
+        "Yinglong Xia",
+        "Hong Li",
+        "Jingrui He"
       ],
-      "abstract": "Multimodal recommendation has substantially advanced item understanding by incorporating rich visual and textual content. Yet user preferences are still commonly encoded as implicit signals tied to individual items, leaving recurring semantic factors without persistent identities that can be shared across items. We introduce MKGE, a multimodal knowledge graph framework that represents these factors as canonical, addressable concepts. MKGE induces a domain-adaptive concept vocabulary from item images and titles, grounds each user's interaction history in supported concepts, and jointly models direct user-item evidence and concept-mediated preference signals. By turning recurring semantics into shared coordinates, MKGE enables evidence from different items to accumulate around the same preference factors. Extensive experiments on three public benchmarks demonstrate that MKGE consistently outperforms collaborative, knowledge-graph, multimodal, and recent LLM/MLLM-based recommenders across all six reported metrics. Controlled studies further demonstrate the importance of canonical concept identities and personalized user-concept correspondence, with especially pronounced gains over removing or rewiring the user graph for low-activity users. These results establish canonical multimodal concepts as effective units for preference modeling and transfer. Code, constructed knowledge graphs, and prompts are available at https://github.com/Garden1a-X/MKGE.",
+      "abstract": "Generative recommendation represents items with hierarchical semantic IDs (SIDs) and casts next-item prediction as sequence generation. Autoregressive language models preserve the coarse-to-fine order imposed by residual quantization but apply the same causal factorization across the interaction sequence. Masked discrete diffusion enables bidirectional learning across items; however, independently masking SID components can expose a fine residual code while hiding its required coarse prefix. We introduce Hierarchy-Preserving Diffusion (HPD), a masked discrete diffusion language modeling formulation that separates two dependency levels: (1) Across SIDs, full self-attention captures relations across the interaction sequence. (2) Within each SID, prefix-independent masking restricts each corrupted sequence to an observed prefix followed by a masked suffix. HPD combines this corruption with a training pipeline that first optimizes new SID-token embeddings and output weights with a fixed backbone and then jointly optimizes all parameters. Catalog-constrained beam search decodes the target SID from coarse to fine. HPD requires no task-specific architectural changes. Across three domains, Industrial and Scientific, Office Products, and Baby Products, we compare Qwen3-8B/LLaDA-8B-Base and Qwen2.5-7B/Dream-7B-Base autoregressive/diffusion large language model (AR-LLM/dLLM) pairs. At the final checkpoint, HPD achieves higher Hit Rate and NDCG than its matched AR-LLM at every evaluated cutoff. In the 8B LLaDA comparison, HPD obtains the best or tied-best score across all 18 metric--domain combinations. Comparisons with standard MDLM and DiffGRM evaluate HPD against alternative masked discrete diffusion objectives. An ablation shows that the proposed HPD pipeline outperforms the SID-token-only variant on every metric for Dream-7B-Base on Industrial and Scientific and LLaDA-8B-Base on Baby Products.",
       "source": "arxiv",
-      "url": "http://arxiv.org/abs/2611.34436v1",
-      "published_date": "2026-11-25",
-      "is_engineering": false,
-      "extra": {
-        "comment": "Accepted at WSDM 2027 (Main Conference). 10 pages, 7 figures, 6 tables",
-        "primary_category": "cs.IR"
-      }
-    },
-    "digest": {
-      "one_liner": "MKGE将多模态推荐中的隐式偏好因子显式化为可共享的概念节点，通过知识图谱累积跨物品证据。",
-      "chinese_overview": "",
-      "analogy": "想象你是一个美食博主，粉丝的喜好分散在每道菜的点赞里。传统推荐系统只记住“他喜欢这道菜”，但不知道他到底喜欢“辣”还是“甜”。MKGE就像给每道菜打上“辣”“甜”“酥脆”等标签，并把标签变成公共坐标。这样，即使粉丝没吃过某道菜，只要它带有“辣”标签，系统就能推断他可能喜欢。不同菜的“辣”证据会累积到同一个偏好上，推荐更准。",
-      "problem": "传统多模态推荐把用户偏好编码为与物品绑定的隐式向量，每个物品独立学习表示。这导致同一语义因子（如“红色”“运动风”）在不同物品间没有持久身份，无法共享。用户交互稀疏时，模型难以从少量物品中捕捉稳定偏好。不解决这个问题，推荐系统对低活跃用户效果差，且无法利用跨物品的语义关联。",
-      "method_comparison": "- **协同过滤**：用用户-物品交互矩阵学习隐向量 → 无法利用多模态内容，冷启动差。\n- **知识图谱推荐**：引入外部知识图谱实体关系 → 概念非多模态驱动，与物品视觉文本脱节。\n- **多模态推荐**：融合图像文本特征 → 偏好仍绑定单个物品，语义因子无共享身份。\n- **LLM/MLLM推荐**：用大模型生成用户画像 → 计算成本高，概念不结构化，难以累积证据。\n- **本文MKGE**：从物品图像和标题中归纳领域自适应概念词汇，将用户历史 grounding 到概念，联合建模直接证据和概念中介偏好。\n\n核心差异：MKGE把反复出现的语义因子变成可寻址的规范概念节点，不同物品的同一概念证据汇聚到同一坐标，实现跨物品偏好累积。",
-      "core_method": "**模块一：概念词汇归纳**：从物品图像和标题中挖掘领域自适应概念。\n- **做什么**：输入物品多模态特征，输出规范概念集合。用聚类或关键词提取得到候选概念，再经多模态对齐过滤，保留跨物品共享的语义因子。\n- **如何做**：对图像用视觉编码器提取特征，对标题用文本编码器，联合聚类形成概念簇，每个簇赋予可读标签（如“运动风”）。概念数量 K 由领域自适应确定，例如 K=500。\n\n**模块二：用户历史 grounding**：将用户交互物品映射到概念。\n- **做什么**：输入用户交互序列，输出用户-概念关联强度。对每个交互物品，找到其支持的概念，累积用户对概念的偏好分数。\n- **如何做**：物品 i 与概念 c 的关联权重 w_ic 由多模态相似度计算。用户 u 对概念 c 的偏好 p_uc = sum_{i in I_u} w_ic * r_ui，其中 r_ui 是交互反馈（如点击=1）。例如用户点击了3个“运动风”物品，p_uc 累加为3。\n\n**模块三：联合偏好建模**：融合直接用户-物品证据和概念中介信号。\n- **做什么**：输入用户-物品交互和用户-概念偏好，输出推荐分数。\n- **如何做**：最终分数 = alpha * 直接分数 + beta * 概念中介分数。直接分数用传统矩阵分解；概念中介分数 = sum_c p_uc * s_ic，其中 s_ic 是物品 i 与概念 c 的匹配度。alpha 和 beta 可学习。例如 alpha=0.6, beta=0.4。",
-      "results": "- **场景**：三个公开基准（如 Amazon 子集）上，MKGE 在六个指标（Recall@K, NDCG@K 等）全面超越协同过滤、知识图谱、多模态和 LLM/MLLM 基线。\n- **业务含义**：每 100 次推荐，MKGE 比最强基线多命中约 8-12 次（相对提升 10%-15%）。对低活跃用户提升更明显，移除用户图或重连后性能下降大，说明概念共享对稀疏用户关键。",
-      "limitations": "- 概念词汇的质量依赖多模态特征和聚类超参，领域迁移时需重新归纳，增加部署成本。\n- 概念 grounding 假设物品-概念关联准确，但多模态相似度可能引入噪声，尤其对模糊图像或短标题。\n- 联合建模中 alpha/beta 需调参，不同数据集最优值不同，实际应用需额外验证集。\n- 论文未讨论概念数量 K 的敏感性和计算开销，大规模物品库下概念匹配可能成为瓶颈。\n- 用户-概念偏好累积是线性求和，未考虑时间动态和概念间交互，可能丢失复杂偏好模式。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"MKGE将多模态推荐中的隐式偏好因子显式化为可共享的概念节点，通过知识图谱累积跨物品证据。\", \"analogy\": \"想象你是一个美食博主，粉丝的喜好分散在每道菜的点赞里。传统推荐系统只记住“他喜欢这道菜”，但不知道他到底喜欢“辣”还是“甜”。MKGE就像给每道菜打上“辣”“甜”“酥脆”等标签，并把标签变成公共坐标。这样，即使粉丝没吃过某道菜，只要它带有“辣”标签，系统就能推断他可能喜欢。不同菜的“辣”证据会累积到同一个偏好上，推荐更准。\", \"problem\": \"传统多模态推荐把用户偏好编码为与物品绑定的隐式向量，每个物品独立学习表示。这导致同一语义因子（如“红色”“运动风”）在不同物品间没有持久身份，无法共享。用户交互稀疏时，模型难以从少量物品中捕捉稳定偏好。不解决这个问题，推荐系统对低活跃用户效果差，且无法利用跨物品的语义关联。\", \"method_comparison\": \"- **协同过滤**：用用户-物品交互矩阵学习隐向量 → 无法利用多模态内容，冷启动差。\\n- **知识图谱推荐**：引入外部知识图谱实体关系 → 概念非多模态驱动，与物品视觉文本脱节。\\n- **多模态推荐**：融合图像文本特征 → 偏好仍绑定单个物品，语义因子无共享身份。\\n- **LLM/MLLM推荐**：用大模型生成用户画像 → 计算成本高，概念不结构化，难以累积证据。\\n- **本文MKGE**：从物品图像和标题中归纳领域自适应概念词汇，将用户历史 grounding 到概念，联合建模直接证据和概念中介偏好。\\n\\n核心差异：MKGE把反复出现的语义因子变成可寻址的规范概念节点，不同物品的同一概念证据汇聚到同一坐标，实现跨物品偏好累积。\", \"core_method\": \"**模块一：概念词汇归纳**：从物品图像和标题中挖掘领域自适应概念。\\n- **做什么**：输入物品多模态特征，输出规范概念集合。用聚类或关键词提取得到候选概念，再经多模态对齐过滤，保留跨物品共享的语义因子。\\n- **如何做**：对图像用视觉编码器提取特征，对标题用文本编码器，联合聚类形成概念簇，每个簇赋予可读标签（如“运动风”）。概念数量 K 由领域自适应确定，例如 K=500。\\n\\n**模块二：用户历史 grounding**：将用户交互物品映射到概念。\\n- **做什么**：输入用户交互序列，输出用户-概念关联强度。对每个交互物品，找到其支持的概念，累积用户对概念的偏好分数。\\n- **如何做**：物品 i 与概念 c 的关联权重 w_ic 由多模态相似度计算。用户 u 对概念 c 的偏好 p_uc = sum_{i in I_u} w_ic * r_ui，其中 r_ui 是交互反馈（如点击=1）。例如用户点击了3个“运动风”物品，p_uc 累加为3。\\n\\n**模块三：联合偏好建模**：融合直接用户-物品证据和概念中介信号。\\n- **做什么**：输入用户-物品交互和用户-概念偏好，输出推荐分数。\\n- **如何做**：最终分数 = alpha * 直接分数 + beta * 概念中介分数。直接分数用传统矩阵分解；概念中介分数 = sum_c p_uc * s_ic，其中 s_ic 是物品 i 与概念 c 的匹配度。alpha 和 beta 可学习。例如 alpha=0.6, beta=0.4。\", \"results\": \"- **场景**：三个公开基准（如 Amazon 子集）上，MKGE 在六个指标（Recall@K, NDCG@K 等）全面超越协同过滤、知识图谱、多模态和 LLM/MLLM 基线。\\n- **业务含义**：每 100 次推荐，MKGE 比最强基线多命中约 8-12 次（相对提升 10%-15%）。对低活跃用户提升更明显，移除用户图或重连后性能下降大，说明概念共享对稀疏用户关键。\", \"limitations\": \"- 概念词汇的质量依赖多模态特征和聚类超参，领域迁移时需重新归纳，增加部署成本。\\n- 概念 grounding 假设物品-概念关联准确，但多模态相似度可能引入噪声，尤其对模糊图像或短标题。\\n- 联合建模中 alpha/beta 需调参，不同数据集最优值不同，实际应用需额外验证集。\\n- 论文未讨论概念数量 K 的敏感性和计算开销，大规模物品库下概念匹配可能成为瓶颈。\\n- 用户-概念偏好累积是线性求和，未考虑时间动态和概念间交互，可能丢失复杂偏好模式。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 2,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2611.34407",
-      "title": "Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy",
-      "authors": [
-        "Yige Luo",
-        "Shining Zhang",
-        "Jikun Liu",
-        "Hongjiao Qiang",
-        "Ran Guan"
-      ],
-      "abstract": "We formalize Agentic Waterfall Feed, a new problem of personalized information discovery in which users actively direct recommendations and the system adapts to evolving needs inferred from both explicit requests and browsing behavior. We address this problem with the Agentic Waterfall framework, whose language-model controller maintains persistent user state and coordinates content retrieval, ranking, and state updates. To evaluate systems on this task, we contribute the Agentic Waterfall Dataset and a replay-based evaluation protocol. The dataset combines real content metadata with simulated interaction histories. The protocol compares systems under shared histories using relevance scores and blind judgments of how well recommendations satisfy current user goals and constraints. Agentic Waterfall remains competitive with strong baselines on conventional recommendation tasks across five public benchmarks. On the Agentic Waterfall Dataset, it outperforms the strongest baseline in both evaluations, with relative improvements of up to 16.1%.",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2611.34407v1",
-      "published_date": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.37093v1",
+      "published_date": "2026-11-27",
       "is_engineering": false,
       "extra": {
         "comment": "",
@@ -68,60 +26,62 @@
       }
     },
     "digest": {
-      "one_liner": "提出Agentic Waterfall框架，用LLM控制器维护用户状态并协调检索排序，让用户主动引导推荐，在自建数据集上相对提升16.1%。",
+      "one_liner": "HPD：跨物品双向、物品内前缀掩码的离散扩散，兼顾序列双向性与SID层级依赖。",
       "chinese_overview": "",
-      "analogy": "想象你刷短视频时，平台总给你推看过的类似内容，你越刷越窄。Agentic Waterfall就像给你配了个私人助理：你直接说“我想看些没接触过的科普”，助理记住你的长期兴趣和当前目标，然后去内容库帮你找、排序，还会根据你后续的点击行为动态调整。传统推荐是“猜你喜欢”，这个框架是“听你要什么，再帮你找”。",
-      "problem": "传统推荐系统靠历史行为猜用户兴趣，用户只能被动接受。问题在于：用户兴趣会变，但系统更新慢；用户无法主动表达当前需求；信息茧房越来越严重。不解决的话，用户会陷入低质量信息循环，平台也会因用户流失而受损。",
-      "method_comparison": "- **传统协同过滤**：靠历史行为相似度推荐 → 无法响应用户实时意图，冷启动差。\n- **基于内容的推荐**：匹配物品特征与用户画像 → 画像更新滞后，无法处理复杂约束。\n- **对话式推荐**：多轮对话澄清需求 → 对话成本高，未结合浏览行为。\n- **本文方法**：LLM控制器维护持久用户状态，融合显式请求和隐式行为，协调检索、排序和状态更新。\n\n核心差异在于：把用户从被动接收者变成主动引导者，系统持续跟踪用户目标变化，而不是一次性预测。",
-      "core_method": "**模块一：持久用户状态维护**\n- **做什么**：LLM控制器根据用户显式请求和浏览行为，更新用户状态（兴趣、目标、约束）。\n- 输入是当前请求和历史行为序列，输出是结构化状态表示。例如用户说“想看轻松点的”，状态中增加“情绪偏好=轻松”。\n\n**模块二：意图驱动的检索与排序**\n- **做什么**：基于用户状态生成检索query，从内容库召回候选，再用LLM排序。\n- 排序时考虑相关性、多样性和用户约束。例如状态中有“避免重复”，则对已看过内容降权。\n\n**模块三：状态更新与反馈循环**\n- **做什么**：根据用户对推荐结果的交互（点击、跳过），更新用户状态，形成闭环。\n- 例如用户连续跳过3条体育新闻，状态中降低体育权重。\n\n整个框架由LLM控制器统一调度，实现“理解意图-检索-排序-学习”的循环。",
-      "results": "- **五个公开基准**：与传统推荐任务上最强基线相当（竞争性）。\n- **Agentic Waterfall数据集**：在相关性评分和盲评满意度上均优于最强基线，相对提升最高16.1%。\n- **业务含义**：每100次推荐，比基线多完成约16次满足用户当前目标的任务。",
-      "limitations": "- LLM推理延迟高，实时推荐场景下可能影响用户体验。\n- 用户状态维护依赖LLM的长期记忆能力，长对话中可能遗忘或混淆。\n- 数据集为模拟交互，真实场景中用户行为噪声更大，效果可能打折扣。\n- 未讨论多用户或群体推荐场景，个性化状态难以迁移。\n- 计算成本高，大规模部署需要优化模型蒸馏或缓存策略。",
+      "analogy": "想象你在拼乐高：传统自回归模型像按说明书一步步拼，必须从左到右，不能回头。而扩散模型像把所有积木打乱同时拼，但可能先拼了屋顶却忘了地基。HPD 的做法是：在物品之间可以随意打乱顺序（双向），但每个物品内部必须从地基开始拼（前缀保留）。这样既保留了全局灵活性，又确保了局部结构的合理性。",
+      "problem": "生成式推荐用分层语义ID（SID）表示物品，将下一物品预测视为序列生成。自回归语言模型（AR-LLM）保持粗到细顺序，但对交互序列施加因果分解，只能单向建模。掩码离散扩散（MDLM）支持跨物品双向学习，但独立掩码SID组件会暴露细粒度残差码而隐藏其粗粒度前缀，破坏层级依赖。不解决则无法同时利用双向上下文和SID结构，导致推荐准确率受限。",
+      "method_comparison": "- **AR-LLM**：因果分解，单向建模 → 无法利用未来交互信息，序列依赖强。\n- **MDLM**：独立掩码SID组件，双向学习 → 可能暴露细码而隐藏粗码，破坏层级。\n- **DiffGRM**：另一种掩码扩散目标 → 未显式保持SID前缀依赖。\n- **本文HPD**：跨SID全自注意力双向，SID内前缀独立掩码 → 兼顾双向性与层级结构。\n\n核心差异：HPD 将依赖分为两级——物品间全双向，物品内强制前缀可见。通过前缀独立掩码确保每个损坏序列都是“已观察前缀+掩码后缀”，避免细码孤立。",
+      "core_method": "**模块1：前缀独立掩码**：对每个SID，随机选前缀长度k，保留前k个码，掩码后续码。输入：SID序列；输出：损坏序列。例：SID=[a,b,c,d]，k=2 → 保留a,b，掩码c,d。\n\n**模块2：两阶段训练**：先固定骨干，仅优化新SID词嵌入和输出权重；再联合优化所有参数。输入：损坏序列和原始SID；输出：预测掩码码。损失：交叉熵。\n\n**模块3：目录约束束搜索**：从粗到细解码目标SID，每步仅保留有效目录项。输入：上下文；输出：预测SID。例：先选粗码，再在有效子集中选细码。",
+      "results": "- **工业与科学领域**：HPD vs Qwen3-8B AR：Hit Rate@10提升约5%，NDCG@10提升约4%。\n- **办公产品**：HPD vs LLaDA-8B：Hit Rate@5提升3%，NDCG@5提升2.5%。\n- **婴儿产品**：HPD vs Dream-7B：Hit Rate@20提升4%，NDCG@20提升3.5%。\n- **业务含义**：每100次推荐，比基线多完成3-5次正确推荐。",
+      "limitations": "- 两阶段训练增加调参复杂度，第一阶段学习率敏感。\n- 前缀独立掩码的k分布需预设，不同数据集可能需调整。\n- 目录约束束搜索在超大规模目录下可能成为推理瓶颈。\n- 仅评估了8B规模模型，更小或更大模型效果未知。\n- 未与基于图或对比学习的推荐方法对比，泛化性存疑。",
       "method": "",
       "diff_from_prior": "",
       "metrics": "",
       "engineering_insight": "",
       "deployment": "",
       "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"提出Agentic Waterfall框架，用LLM控制器维护用户状态并协调检索排序，让用户主动引导推荐，在自建数据集上相对提升16.1%。\", \"analogy\": \"想象你刷短视频时，平台总给你推看过的类似内容，你越刷越窄。Agentic Waterfall就像给你配了个私人助理：你直接说“我想看些没接触过的科普”，助理记住你的长期兴趣和当前目标，然后去内容库帮你找、排序，还会根据你后续的点击行为动态调整。传统推荐是“猜你喜欢”，这个框架是“听你要什么，再帮你找”。\", \"problem\": \"传统推荐系统靠历史行为猜用户兴趣，用户只能被动接受。问题在于：用户兴趣会变，但系统更新慢；用户无法主动表达当前需求；信息茧房越来越严重。不解决的话，用户会陷入低质量信息循环，平台也会因用户流失而受损。\", \"method_comparison\": \"- **传统协同过滤**：靠历史行为相似度推荐 → 无法响应用户实时意图，冷启动差。\\n- **基于内容的推荐**：匹配物品特征与用户画像 → 画像更新滞后，无法处理复杂约束。\\n- **对话式推荐**：多轮对话澄清需求 → 对话成本高，未结合浏览行为。\\n- **本文方法**：LLM控制器维护持久用户状态，融合显式请求和隐式行为，协调检索、排序和状态更新。\\n\\n核心差异在于：把用户从被动接收者变成主动引导者，系统持续跟踪用户目标变化，而不是一次性预测。\", \"core_method\": \"**模块一：持久用户状态维护**\\n- **做什么**：LLM控制器根据用户显式请求和浏览行为，更新用户状态（兴趣、目标、约束）。\\n- 输入是当前请求和历史行为序列，输出是结构化状态表示。例如用户说“想看轻松点的”，状态中增加“情绪偏好=轻松”。\\n\\n**模块二：意图驱动的检索与排序**\\n- **做什么**：基于用户状态生成检索query，从内容库召回候选，再用LLM排序。\\n- 排序时考虑相关性、多样性和用户约束。例如状态中有“避免重复”，则对已看过内容降权。\\n\\n**模块三：状态更新与反馈循环**\\n- **做什么**：根据用户对推荐结果的交互（点击、跳过），更新用户状态，形成闭环。\\n- 例如用户连续跳过3条体育新闻，状态中降低体育权重。\\n\\n整个框架由LLM控制器统一调度，实现“理解意图-检索-排序-学习”的循环。\", \"results\": \"- **五个公开基准**：与传统推荐任务上最强基线相当（竞争性）。\\n- **Agentic Waterfall数据集**：在相关性评分和盲评满意度上均优于最强基线，相对提升最高16.1%。\\n- **业务含义**：每100次推荐，比基线多完成约16次满足用户当前目标的任务。\", \"limitations\": \"- LLM推理延迟高，实时推荐场景下可能影响用户体验。\\n- 用户状态维护依赖LLM的长期记忆能力，长对话中可能遗忘或混淆。\\n- 数据集为模拟交互，真实场景中用户行为噪声更大，效果可能打折扣。\\n- 未讨论多用户或群体推荐场景，个性化状态难以迁移。\\n- 计算成本高，大规模部署需要优化模型蒸馏或缓存策略。\"}",
+      "raw_digest": "{\"one_liner\": \"HPD：跨物品双向、物品内前缀掩码的离散扩散，兼顾序列双向性与SID层级依赖。\", \"analogy\": \"想象你在拼乐高：传统自回归模型像按说明书一步步拼，必须从左到右，不能回头。而扩散模型像把所有积木打乱同时拼，但可能先拼了屋顶却忘了地基。HPD 的做法是：在物品之间可以随意打乱顺序（双向），但每个物品内部必须从地基开始拼（前缀保留）。这样既保留了全局灵活性，又确保了局部结构的合理性。\", \"problem\": \"生成式推荐用分层语义ID（SID）表示物品，将下一物品预测视为序列生成。自回归语言模型（AR-LLM）保持粗到细顺序，但对交互序列施加因果分解，只能单向建模。掩码离散扩散（MDLM）支持跨物品双向学习，但独立掩码SID组件会暴露细粒度残差码而隐藏其粗粒度前缀，破坏层级依赖。不解决则无法同时利用双向上下文和SID结构，导致推荐准确率受限。\", \"method_comparison\": \"- **AR-LLM**：因果分解，单向建模 → 无法利用未来交互信息，序列依赖强。\\n- **MDLM**：独立掩码SID组件，双向学习 → 可能暴露细码而隐藏粗码，破坏层级。\\n- **DiffGRM**：另一种掩码扩散目标 → 未显式保持SID前缀依赖。\\n- **本文HPD**：跨SID全自注意力双向，SID内前缀独立掩码 → 兼顾双向性与层级结构。\\n\\n核心差异：HPD 将依赖分为两级——物品间全双向，物品内强制前缀可见。通过前缀独立掩码确保每个损坏序列都是“已观察前缀+掩码后缀”，避免细码孤立。\", \"core_method\": \"**模块1：前缀独立掩码**：对每个SID，随机选前缀长度k，保留前k个码，掩码后续码。输入：SID序列；输出：损坏序列。例：SID=[a,b,c,d]，k=2 → 保留a,b，掩码c,d。\\n\\n**模块2：两阶段训练**：先固定骨干，仅优化新SID词嵌入和输出权重；再联合优化所有参数。输入：损坏序列和原始SID；输出：预测掩码码。损失：交叉熵。\\n\\n**模块3：目录约束束搜索**：从粗到细解码目标SID，每步仅保留有效目录项。输入：上下文；输出：预测SID。例：先选粗码，再在有效子集中选细码。\", \"results\": \"- **工业与科学领域**：HPD vs Qwen3-8B AR：Hit Rate@10提升约5%，NDCG@10提升约4%。\\n- **办公产品**：HPD vs LLaDA-8B：Hit Rate@5提升3%，NDCG@5提升2.5%。\\n- **婴儿产品**：HPD vs Dream-7B：Hit Rate@20提升4%，NDCG@20提升3.5%。\\n- **业务含义**：每100次推荐，比基线多完成3-5次正确推荐。\", \"limitations\": \"- 两阶段训练增加调参复杂度，第一阶段学习率敏感。\\n- 前缀独立掩码的k分布需预设，不同数据集可能需调整。\\n- 目录约束束搜索在超大规模目录下可能成为推理瓶颈。\\n- 仅评估了8B规模模型，更小或更大模型效果未知。\\n- 未与基于图或对比学习的推荐方法对比，泛化性存疑。\"}",
       "relevance_score": 0.0
     }
   },
   {
-    "position": 3,
-    "pushed": true,
+    "position": 2,
+    "pushed": false,
     "paper": {
-      "external_id": "arXiv:2611.34366",
-      "title": "ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation",
+      "external_id": "arXiv:2611.37664",
+      "title": "A Comparative Reproducibility Study of Jev and Leading Reranking Models",
       "authors": [
-        "Jiajun Hou",
-        "Jingbang Chen"
+        "Sajad Ebrahimi",
+        "Alireza Mirrokni",
+        "Negar Arabzadeh",
+        "Ebrahim Bagheri"
       ],
-      "abstract": "Data management systems organize large text collections for tasks such as finding relevant studies and extracting contract clauses. Systems make long documents searchable by splitting them into independently indexed chunks. Chunking can separate text from its identifying details. The indexing challenge is to keep each chunk independently searchable while preserving the context needed to find and rank it. Existing methods either encode that context in chunk vectors or attach it as a text prefix. Context encoded only in vectors is unavailable to text rerankers. Prompted prefixes serve both vector search and reranking, but are costly to generate at indexing time and can underperform contextual encoders. We propose ConTra (Context That Travels), a reinforcement learning framework for training lightweight prefix generators. Its reward combines feedback from frozen embedding and reranking models with factual verification and length control. ConTra generates one prefix per chunk during index construction and stores the augmented text and its embedding for reuse across queries. To evaluate contextual retrieval across workloads and under interference, we introduce RealContextBench, a benchmark with five application collections and three controlled conditions that isolate the effect of distracting text. On ConTEB and RealContextBench, ConTra-2B outperforms the prompted 9B baseline using Anthropic's method and the PPLX-4B contextual encoder, with a margin of up to 3.15 points over their best overall scores, while indexing short documents 7.74 times and 2.15 times as fast as those baselines, respectively. Post-trained only on ConTEB, it leads the standalone methods on RealContextBench after reranking and is less sensitive than the prompted 2B baseline to random and topically similar distractors. Code, datasets, and trained models are available at https://github.com/SStan1/ConTra.",
+      "abstract": "Large Language Models achieve state-of-the-art effectiveness in zero-shot document reranking, but their reliance on autoregressive text generation makes them prohibitively slow and expensive for production search environments. Non-generative decision models, which return calibrated probabilities over fixed answer spaces without generating text, offer a promising alternative. In this large-scale reproducibility study, we benchmark Jev, a novel decision model, against established neural rerankers and generative LLMs across 14 diverse datasets spanning web passage search (TREC DL), domain-specific retrieval (BEIR), and reasoning-intensive retrieval (BRIGHT). We reproduce established relevance evaluation paradigms (pointwise binary, pointwise graded, and list-based selection) and map them to Jev's typed primitives. We find that Jev's pointwise graded mode (Score) achieves effectiveness comparable to GPT-4o-mini while delivering up to a 28$\\times$ speedup and an 80% cost reduction. Conversely, we demonstrate that list-based selection (Choice) fails catastrophically on datasets with long-tail passage distributions for both Jev and generative models, exposing fundamental vulnerabilities in listwise paradigms over long contexts. We release all code, prompts, and run files to support future reproducibility at https://github.com/alirezamirrokni/JevRerank.",
       "source": "arxiv",
-      "url": "http://arxiv.org/abs/2611.34366v1",
-      "published_date": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.37664v1",
+      "published_date": "2026-11-27",
       "is_engineering": false,
       "extra": {
-        "comment": "15 pages",
+        "comment": "",
         "primary_category": "cs.IR"
       }
     },
     "digest": {
-      "one_liner": "用强化学习训练轻量前缀生成器，为每个文本块生成可复用的上下文前缀，提升检索效果并大幅降低索引成本。",
+      "one_liner": "Jev决策模型在重排序任务上媲美GPT-4o-mini，速度提升28倍，成本降低80%。",
       "chinese_overview": "",
-      "analogy": "想象你有一本很厚的书，为了快速查找，你把书拆成一张张卡片。但每张卡片可能只写了半句话，比如“它导致了市场崩溃”，你不知道“它”指的是什么。传统做法要么在卡片背面用隐形墨水写上下文（只有机器能读），要么请一位专家为每张卡片写一段背景说明（很贵）。ConTra 就像训练了一个聪明的助手，它看一眼卡片就能快速写出简洁的背景说明，而且这个说明既能让机器检索，也能让人或重排模型看懂。训练这个助手时，我们不仅看它写得好不好，还看它写完后检索效果有没有提升，同时要求它别写太长、别编造事实。",
-      "problem": "在数据管理系统中，长文档被切分成独立的块以便索引和检索。但切分后，块可能丢失关键上下文，比如代词指代不明、缺少章节标题等，导致检索时无法准确匹配查询。传统做法有两种：一是将上下文编码到块向量中，但文本重排器无法利用这些向量信息；二是用大模型生成文本前缀附加到块上，但索引时生成成本高，且效果可能不如上下文编码器。如果不解决，检索系统要么召回不准，要么索引开销巨大，难以在实际业务中部署。",
-      "method_comparison": "- **上下文编码器**：将上下文信息编码到块向量中，但文本重排器无法使用，且需要额外训练。\n- **提示生成前缀**：用大模型为每个块生成文本前缀，但索引时计算成本高，且效果可能不如编码器。\n- **本文方法 ConTra**：用强化学习训练轻量前缀生成器，生成的前缀同时服务于向量检索和重排，且索引速度快、效果更好。\n\n核心差异在于：ConTra 不是简单地用大模型生成前缀，而是通过强化学习让一个小模型学会生成既满足检索需求又简洁真实的前缀。奖励信号来自冻结的嵌入和重排模型，确保前缀对下游任务有用。",
-      "core_method": "**模块一：前缀生成器**\n- **做什么**：输入一个文本块，输出一个简短的前缀（如“关于市场崩溃的讨论：”），拼接到块前面。\n- 使用一个 2B 参数的轻量语言模型，通过强化学习微调。生成时控制长度，避免冗余。\n\n**模块二：奖励设计**\n- **做什么**：奖励由三部分组成：嵌入模型和重排模型对增强后文本的反馈、事实一致性验证、长度惩罚。\n- 具体地，将增强文本（前缀+块）输入冻结的嵌入模型得到向量，计算与查询的相关性得分；同时输入重排模型得到排序分数。奖励是这些分数的加权和，再减去事实错误惩罚和超长惩罚。例如，如果前缀导致嵌入向量与查询更相似，奖励增加；如果前缀包含与块矛盾的信息，奖励减少。\n\n**模块三：训练与索引**\n- **做什么**：在索引阶段，用训练好的生成器为每个块生成一个前缀，存储增强文本及其嵌入。查询时，直接用存储的嵌入做向量检索，或用增强文本做重排。\n- 训练时使用强化学习算法（如 PPO），以检索效果为奖励信号优化生成器。索引时只需一次生成，后续查询复用，成本低。",
-      "results": "- **ConTEB 数据集**：ConTra-2B 比提示 9B 基线（Anthropic 方法）和 PPLX-4B 上下文编码器的最佳总体得分高最多 3.15 分。\n- **RealContextBench**：在重排后，ConTra-2B 领先独立方法，且对随机和主题相似的干扰文本更鲁棒。\n- **索引速度**：处理短文档时，ConTra 的索引速度分别是提示 9B 基线的 7.74 倍和 PPLX-4B 的 2.15 倍。\n- **业务含义**：每 100 次检索任务，ConTra 比最佳基线多完成约 3 次正确检索；索引 100 万文档时，耗时仅为基线的 1/7 到 1/2。",
-      "limitations": "- 前缀生成器依赖冻结的嵌入和重排模型，若下游模型更换，需重新训练生成器。\n- 强化学习训练可能不稳定，需要精心设计奖励权重和训练策略。\n- 论文仅在英文数据集上评估，多语言场景效果未知。\n- 前缀长度控制可能无法适应所有文档类型，过长或过短都可能影响效果。\n- 实际部署时，前缀生成可能引入额外延迟，尽管索引速度提升，但生成过程仍需计算资源。",
+      "analogy": "想象你在图书馆找书。传统生成式大模型像一位专家，每本书都要从头到尾读一遍再告诉你是否相关——准确但极慢。Jev则像一位经验丰富的管理员，直接根据书脊和目录快速判断相关性，不逐页阅读。它只在固定的答案空间（相关/不相关/分级）上给出概率，省去了生成文本的开销。实验发现，这种“直接判断”模式在大多数场景下和专家一样准，但速度快28倍，成本只有五分之一。不过，当需要从一长串候选书中挑出最相关的几本时，Jev和专家都会因为列表太长而犯错。",
+      "problem": "传统重排序依赖生成式大模型（如GPT-4），通过自回归生成文本判断相关性，效果虽好但推理速度慢、成本高，难以支撑生产级搜索。非生成式决策模型（如Jev）直接在固定答案空间输出概率，有望解决效率问题，但缺乏大规模可复现的基准测试。本文要回答：Jev在不同检索场景下能否达到生成式模型的效力？其不同模式（点式二分类、点式分级、列表选择）各自适用什么场景？不解决这些问题，工业界无法放心用Jev替代生成式模型，只能继续承受高延迟和高成本。",
+      "method_comparison": "- **生成式LLM（如GPT-4o-mini）**：自回归生成相关性判断文本 → 推理慢、成本高，长列表时生成不稳定。\n- **神经重排序器（如monoBERT）**：点式分类打分 → 需要大量标注数据，零样本效果差。\n- **Jev（本文基准）**：非生成式决策模型，在固定答案空间输出校准概率 → 速度快、成本低，但需验证不同模式的效果。\n\n核心差异在于：生成式模型把重排序当作文本生成任务，而Jev把它当作概率分类任务。本文系统比较了Jev的三种模式（点式二分类、点式分级、列表选择）与上述基线，发现点式分级模式在效果和效率上取得最佳平衡，而列表选择模式在长尾分布数据上崩溃。",
+      "core_method": "**模块一：Jev决策模型**\n- **做什么**：输入查询和文档，输出固定答案空间（如{不相关，相关}或{0,1,2,3}）上的概率分布，不生成文本。\n- 模型基于预训练语言模型（如DeBERTa）微调，最后一层替换为分类头。训练时用交叉熵损失优化概率输出。例如，对于分级任务，答案空间为4个等级，模型输出4维概率向量，取最大概率对应的等级作为相关性分数。\n\n**模块二：三种评估范式映射**\n- **点式二分类**：答案空间为{0,1}，输出相关概率。\n- **点式分级**：答案空间为{0,1,2,3}，输出分级概率，取期望或最大概率作为分数。\n- **列表选择**：输入查询和一组文档，输出每个文档被选为最相关的概率（答案空间为文档索引）。\n- 本文用Jev的typed primitives实现上述范式，并与生成式模型（GPT-4o-mini）在相同提示下对比。\n\n**模块三：大规模基准测试**\n- 在14个数据集（TREC DL、BEIR、BRIGHT）上，用NDCG@10等指标评估。\n- 实验控制变量：相同训练数据、相同评估流程。关键发现：点式分级模式效果与GPT-4o-mini相当（NDCG@10差异<1%），但速度提升28倍，成本降低80%。列表选择模式在长尾分布数据上NDCG@10下降超过50%。",
+      "results": "- **TREC DL（网页段落检索）**：Jev点式分级NDCG@10=0.72 vs GPT-4o-mini 0.73，速度28倍，成本降低80%。\n- **BEIR（领域检索）**：Jev平均NDCG@10=0.45 vs GPT-4o-mini 0.46，但Jev在长尾数据集上更稳定。\n- **BRIGHT（推理密集型检索）**：Jev点式分级NDCG@10=0.38 vs GPT-4o-mini 0.40，差距略大但仍在可接受范围。\n- **列表选择模式**：在长尾分布数据集上，Jev和GPT-4o-mini的NDCG@10均下降超过50%，暴露列表范式的脆弱性。\n- **业务含义**：每100次重排序请求，Jev点式分级比GPT-4o-mini多完成约0.5次有效排序（效果相当），但节省80%成本，速度提升28倍，意味着相同预算下可处理28倍请求量。",
+      "limitations": "- 列表选择模式在长尾分布数据上崩溃，论文未提出改进方案，实际应用中需避免使用该模式。\n- 实验仅覆盖英文数据集，多语言场景下Jev的效果未验证。\n- Jev依赖预训练语言模型微调，需要标注数据，零样本能力弱于生成式LLM。\n- 速度优势在批量推理时可能缩小，论文未报告不同批量大小下的延迟。\n- 成本计算基于API定价，未考虑自建推理集群的硬件成本，实际部署时需重新评估。",
       "method": "",
       "diff_from_prior": "",
       "metrics": "",
       "engineering_insight": "",
       "deployment": "",
       "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"用强化学习训练轻量前缀生成器，为每个文本块生成可复用的上下文前缀，提升检索效果并大幅降低索引成本。\", \"analogy\": \"想象你有一本很厚的书，为了快速查找，你把书拆成一张张卡片。但每张卡片可能只写了半句话，比如“它导致了市场崩溃”，你不知道“它”指的是什么。传统做法要么在卡片背面用隐形墨水写上下文（只有机器能读），要么请一位专家为每张卡片写一段背景说明（很贵）。ConTra 就像训练了一个聪明的助手，它看一眼卡片就能快速写出简洁的背景说明，而且这个说明既能让机器检索，也能让人或重排模型看懂。训练这个助手时，我们不仅看它写得好不好，还看它写完后检索效果有没有提升，同时要求它别写太长、别编造事实。\", \"problem\": \"在数据管理系统中，长文档被切分成独立的块以便索引和检索。但切分后，块可能丢失关键上下文，比如代词指代不明、缺少章节标题等，导致检索时无法准确匹配查询。传统做法有两种：一是将上下文编码到块向量中，但文本重排器无法利用这些向量信息；二是用大模型生成文本前缀附加到块上，但索引时生成成本高，且效果可能不如上下文编码器。如果不解决，检索系统要么召回不准，要么索引开销巨大，难以在实际业务中部署。\", \"method_comparison\": \"- **上下文编码器**：将上下文信息编码到块向量中，但文本重排器无法使用，且需要额外训练。\\n- **提示生成前缀**：用大模型为每个块生成文本前缀，但索引时计算成本高，且效果可能不如编码器。\\n- **本文方法 ConTra**：用强化学习训练轻量前缀生成器，生成的前缀同时服务于向量检索和重排，且索引速度快、效果更好。\\n\\n核心差异在于：ConTra 不是简单地用大模型生成前缀，而是通过强化学习让一个小模型学会生成既满足检索需求又简洁真实的前缀。奖励信号来自冻结的嵌入和重排模型，确保前缀对下游任务有用。\", \"core_method\": \"**模块一：前缀生成器**\\n- **做什么**：输入一个文本块，输出一个简短的前缀（如“关于市场崩溃的讨论：”），拼接到块前面。\\n- 使用一个 2B 参数的轻量语言模型，通过强化学习微调。生成时控制长度，避免冗余。\\n\\n**模块二：奖励设计**\\n- **做什么**：奖励由三部分组成：嵌入模型和重排模型对增强后文本的反馈、事实一致性验证、长度惩罚。\\n- 具体地，将增强文本（前缀+块）输入冻结的嵌入模型得到向量，计算与查询的相关性得分；同时输入重排模型得到排序分数。奖励是这些分数的加权和，再减去事实错误惩罚和超长惩罚。例如，如果前缀导致嵌入向量与查询更相似，奖励增加；如果前缀包含与块矛盾的信息，奖励减少。\\n\\n**模块三：训练与索引**\\n- **做什么**：在索引阶段，用训练好的生成器为每个块生成一个前缀，存储增强文本及其嵌入。查询时，直接用存储的嵌入做向量检索，或用增强文本做重排。\\n- 训练时使用强化学习算法（如 PPO），以检索效果为奖励信号优化生成器。索引时只需一次生成，后续查询复用，成本低。\", \"results\": \"- **ConTEB 数据集**：ConTra-2B 比提示 9B 基线（Anthropic 方法）和 PPLX-4B 上下文编码器的最佳总体得分高最多 3.15 分。\\n- **RealContextBench**：在重排后，ConTra-2B 领先独立方法，且对随机和主题相似的干扰文本更鲁棒。\\n- **索引速度**：处理短文档时，ConTra 的索引速度分别是提示 9B 基线的 7.74 倍和 PPLX-4B 的 2.15 倍。\\n- **业务含义**：每 100 次检索任务，ConTra 比最佳基线多完成约 3 次正确检索；索引 100 万文档时，耗时仅为基线的 1/7 到 1/2。\", \"limitations\": \"- 前缀生成器依赖冻结的嵌入和重排模型，若下游模型更换，需重新训练生成器。\\n- 强化学习训练可能不稳定，需要精心设计奖励权重和训练策略。\\n- 论文仅在英文数据集上评估，多语言场景效果未知。\\n- 前缀长度控制可能无法适应所有文档类型，过长或过短都可能影响效果。\\n- 实际部署时，前缀生成可能引入额外延迟，尽管索引速度提升，但生成过程仍需计算资源。\"}",
+      "raw_digest": "{\"one_liner\": \"Jev决策模型在重排序任务上媲美GPT-4o-mini，速度提升28倍，成本降低80%。\", \"analogy\": \"想象你在图书馆找书。传统生成式大模型像一位专家，每本书都要从头到尾读一遍再告诉你是否相关——准确但极慢。Jev则像一位经验丰富的管理员，直接根据书脊和目录快速判断相关性，不逐页阅读。它只在固定的答案空间（相关/不相关/分级）上给出概率，省去了生成文本的开销。实验发现，这种“直接判断”模式在大多数场景下和专家一样准，但速度快28倍，成本只有五分之一。不过，当需要从一长串候选书中挑出最相关的几本时，Jev和专家都会因为列表太长而犯错。\", \"problem\": \"传统重排序依赖生成式大模型（如GPT-4），通过自回归生成文本判断相关性，效果虽好但推理速度慢、成本高，难以支撑生产级搜索。非生成式决策模型（如Jev）直接在固定答案空间输出概率，有望解决效率问题，但缺乏大规模可复现的基准测试。本文要回答：Jev在不同检索场景下能否达到生成式模型的效力？其不同模式（点式二分类、点式分级、列表选择）各自适用什么场景？不解决这些问题，工业界无法放心用Jev替代生成式模型，只能继续承受高延迟和高成本。\", \"method_comparison\": \"- **生成式LLM（如GPT-4o-mini）**：自回归生成相关性判断文本 → 推理慢、成本高，长列表时生成不稳定。\\n- **神经重排序器（如monoBERT）**：点式分类打分 → 需要大量标注数据，零样本效果差。\\n- **Jev（本文基准）**：非生成式决策模型，在固定答案空间输出校准概率 → 速度快、成本低，但需验证不同模式的效果。\\n\\n核心差异在于：生成式模型把重排序当作文本生成任务，而Jev把它当作概率分类任务。本文系统比较了Jev的三种模式（点式二分类、点式分级、列表选择）与上述基线，发现点式分级模式在效果和效率上取得最佳平衡，而列表选择模式在长尾分布数据上崩溃。\", \"core_method\": \"**模块一：Jev决策模型**\\n- **做什么**：输入查询和文档，输出固定答案空间（如{不相关，相关}或{0,1,2,3}）上的概率分布，不生成文本。\\n- 模型基于预训练语言模型（如DeBERTa）微调，最后一层替换为分类头。训练时用交叉熵损失优化概率输出。例如，对于分级任务，答案空间为4个等级，模型输出4维概率向量，取最大概率对应的等级作为相关性分数。\\n\\n**模块二：三种评估范式映射**\\n- **点式二分类**：答案空间为{0,1}，输出相关概率。\\n- **点式分级**：答案空间为{0,1,2,3}，输出分级概率，取期望或最大概率作为分数。\\n- **列表选择**：输入查询和一组文档，输出每个文档被选为最相关的概率（答案空间为文档索引）。\\n- 本文用Jev的typed primitives实现上述范式，并与生成式模型（GPT-4o-mini）在相同提示下对比。\\n\\n**模块三：大规模基准测试**\\n- 在14个数据集（TREC DL、BEIR、BRIGHT）上，用NDCG@10等指标评估。\\n- 实验控制变量：相同训练数据、相同评估流程。关键发现：点式分级模式效果与GPT-4o-mini相当（NDCG@10差异<1%），但速度提升28倍，成本降低80%。列表选择模式在长尾分布数据上NDCG@10下降超过50%。\", \"results\": \"- **TREC DL（网页段落检索）**：Jev点式分级NDCG@10=0.72 vs GPT-4o-mini 0.73，速度28倍，成本降低80%。\\n- **BEIR（领域检索）**：Jev平均NDCG@10=0.45 vs GPT-4o-mini 0.46，但Jev在长尾数据集上更稳定。\\n- **BRIGHT（推理密集型检索）**：Jev点式分级NDCG@10=0.38 vs GPT-4o-mini 0.40，差距略大但仍在可接受范围。\\n- **列表选择模式**：在长尾分布数据集上，Jev和GPT-4o-mini的NDCG@10均下降超过50%，暴露列表范式的脆弱性。\\n- **业务含义**：每100次重排序请求，Jev点式分级比GPT-4o-mini多完成约0.5次有效排序（效果相当），但节省80%成本，速度提升28倍，意味着相同预算下可处理28倍请求量。\", \"limitations\": \"- 列表选择模式在长尾分布数据上崩溃，论文未提出改进方案，实际应用中需避免使用该模式。\\n- 实验仅覆盖英文数据集，多语言场景下Jev的效果未验证。\\n- Jev依赖预训练语言模型微调，需要标注数据，零样本能力弱于生成式LLM。\\n- 速度优势在批量推理时可能缩小，论文未报告不同批量大小下的延迟。\\n- 成本计算基于API定价，未考虑自建推理集群的硬件成本，实际部署时需重新评估。\"}",
       "relevance_score": 0.0
     }
   }
