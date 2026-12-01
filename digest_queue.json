@@ -46,7 +46,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2611.37664",
       "title": "A Comparative Reproducibility Study of Jev and Leading Reranking Models",
