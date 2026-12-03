@@ -45,7 +45,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.02056",
       "title": "Beyond Pointwise: Learning Global Ranking Preferences for Efficient LLM Reranking",
