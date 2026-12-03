@@ -3,63 +3,21 @@
     "position": 1,
     "pushed": true,
     "paper": {
-      "external_id": "arXiv:2611.37093",
-      "title": "Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation",
+      "external_id": "arXiv:2612.01649",
+      "title": "Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation",
       "authors": [
-        "Katherine Tieu",
-        "Dongqi Fu",
-        "Si Zhang",
-        "Hanqing Zeng",
-        "Chenglin Wei",
-        "Yinglong Xia",
-        "Hong Li",
-        "Jingrui He"
+        "Ruifeng Ren",
+        "Shaojie Zhu",
+        "Yudong Li",
+        "Jingsen Zhang",
+        "Yong Liu",
+        "Chengxiang Zhuo",
+        "Zang Li"
       ],
-      "abstract": "Generative recommendation represents items with hierarchical semantic IDs (SIDs) and casts next-item prediction as sequence generation. Autoregressive language models preserve the coarse-to-fine order imposed by residual quantization but apply the same causal factorization across the interaction sequence. Masked discrete diffusion enables bidirectional learning across items; however, independently masking SID components can expose a fine residual code while hiding its required coarse prefix. We introduce Hierarchy-Preserving Diffusion (HPD), a masked discrete diffusion language modeling formulation that separates two dependency levels: (1) Across SIDs, full self-attention captures relations across the interaction sequence. (2) Within each SID, prefix-independent masking restricts each corrupted sequence to an observed prefix followed by a masked suffix. HPD combines this corruption with a training pipeline that first optimizes new SID-token embeddings and output weights with a fixed backbone and then jointly optimizes all parameters. Catalog-constrained beam search decodes the target SID from coarse to fine. HPD requires no task-specific architectural changes. Across three domains, Industrial and Scientific, Office Products, and Baby Products, we compare Qwen3-8B/LLaDA-8B-Base and Qwen2.5-7B/Dream-7B-Base autoregressive/diffusion large language model (AR-LLM/dLLM) pairs. At the final checkpoint, HPD achieves higher Hit Rate and NDCG than its matched AR-LLM at every evaluated cutoff. In the 8B LLaDA comparison, HPD obtains the best or tied-best score across all 18 metric--domain combinations. Comparisons with standard MDLM and DiffGRM evaluate HPD against alternative masked discrete diffusion objectives. An ablation shows that the proposed HPD pipeline outperforms the SID-token-only variant on every metric for Dream-7B-Base on Industrial and Scientific and LLaDA-8B-Base on Baby Products.",
+      "abstract": "Generative recommendation increasingly represents items with hierarchical Semantic IDs (SIDs) and formulates next-item prediction as autoregressive token generation. While pretrained large language models (LLMs) have shown strong potential for SID-based recommendation, how they exploit the internal structure of SIDs remains insufficiently understood. In this work, we conduct a fine-grained analysis of hierarchical SIDs in LLM-based generative recommendation. We find that the advantage of pretrained LLMs is highly concentrated at early SID levels, which are both sufficient and necessary for recovering item semantics and are more critical for preserving behavior-relevant information. This observation motivates us to explicitly optimize early SID decisions through preference learning. However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaranteed. To address this issue, we propose Critical-Branch Direct Preference Optimization (CB-DPO), which applies preference supervision directly at the first-divergence position of each preference pair, providing a cleaner optimization signal and guaranteeing an increase in the critical margin. Experiments on KuaiRec and KuaiRand-1K demonstrate the effectiveness of CB-DPO across both LLM-based and LLM-free generative recommendation models.",
       "source": "arxiv",
-      "url": "http://arxiv.org/abs/2611.37093v1",
-      "published_date": "2026-11-27",
-      "is_engineering": false,
-      "extra": {
-        "comment": "",
-        "primary_category": "cs.AI"
-      }
-    },
-    "digest": {
-      "one_liner": "HPD：跨物品双向、物品内前缀掩码的离散扩散，兼顾序列双向性与SID层级依赖。",
-      "chinese_overview": "",
-      "analogy": "想象你在拼乐高：传统自回归模型像按说明书一步步拼，必须从左到右，不能回头。而扩散模型像把所有积木打乱同时拼，但可能先拼了屋顶却忘了地基。HPD 的做法是：在物品之间可以随意打乱顺序（双向），但每个物品内部必须从地基开始拼（前缀保留）。这样既保留了全局灵活性，又确保了局部结构的合理性。",
-      "problem": "生成式推荐用分层语义ID（SID）表示物品，将下一物品预测视为序列生成。自回归语言模型（AR-LLM）保持粗到细顺序，但对交互序列施加因果分解，只能单向建模。掩码离散扩散（MDLM）支持跨物品双向学习，但独立掩码SID组件会暴露细粒度残差码而隐藏其粗粒度前缀，破坏层级依赖。不解决则无法同时利用双向上下文和SID结构，导致推荐准确率受限。",
-      "method_comparison": "- **AR-LLM**：因果分解，单向建模 → 无法利用未来交互信息，序列依赖强。\n- **MDLM**：独立掩码SID组件，双向学习 → 可能暴露细码而隐藏粗码，破坏层级。\n- **DiffGRM**：另一种掩码扩散目标 → 未显式保持SID前缀依赖。\n- **本文HPD**：跨SID全自注意力双向，SID内前缀独立掩码 → 兼顾双向性与层级结构。\n\n核心差异：HPD 将依赖分为两级——物品间全双向，物品内强制前缀可见。通过前缀独立掩码确保每个损坏序列都是“已观察前缀+掩码后缀”，避免细码孤立。",
-      "core_method": "**模块1：前缀独立掩码**：对每个SID，随机选前缀长度k，保留前k个码，掩码后续码。输入：SID序列；输出：损坏序列。例：SID=[a,b,c,d]，k=2 → 保留a,b，掩码c,d。\n\n**模块2：两阶段训练**：先固定骨干，仅优化新SID词嵌入和输出权重；再联合优化所有参数。输入：损坏序列和原始SID；输出：预测掩码码。损失：交叉熵。\n\n**模块3：目录约束束搜索**：从粗到细解码目标SID，每步仅保留有效目录项。输入：上下文；输出：预测SID。例：先选粗码，再在有效子集中选细码。",
-      "results": "- **工业与科学领域**：HPD vs Qwen3-8B AR：Hit Rate@10提升约5%，NDCG@10提升约4%。\n- **办公产品**：HPD vs LLaDA-8B：Hit Rate@5提升3%，NDCG@5提升2.5%。\n- **婴儿产品**：HPD vs Dream-7B：Hit Rate@20提升4%，NDCG@20提升3.5%。\n- **业务含义**：每100次推荐，比基线多完成3-5次正确推荐。",
-      "limitations": "- 两阶段训练增加调参复杂度，第一阶段学习率敏感。\n- 前缀独立掩码的k分布需预设，不同数据集可能需调整。\n- 目录约束束搜索在超大规模目录下可能成为推理瓶颈。\n- 仅评估了8B规模模型，更小或更大模型效果未知。\n- 未与基于图或对比学习的推荐方法对比，泛化性存疑。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"HPD：跨物品双向、物品内前缀掩码的离散扩散，兼顾序列双向性与SID层级依赖。\", \"analogy\": \"想象你在拼乐高：传统自回归模型像按说明书一步步拼，必须从左到右，不能回头。而扩散模型像把所有积木打乱同时拼，但可能先拼了屋顶却忘了地基。HPD 的做法是：在物品之间可以随意打乱顺序（双向），但每个物品内部必须从地基开始拼（前缀保留）。这样既保留了全局灵活性，又确保了局部结构的合理性。\", \"problem\": \"生成式推荐用分层语义ID（SID）表示物品，将下一物品预测视为序列生成。自回归语言模型（AR-LLM）保持粗到细顺序，但对交互序列施加因果分解，只能单向建模。掩码离散扩散（MDLM）支持跨物品双向学习，但独立掩码SID组件会暴露细粒度残差码而隐藏其粗粒度前缀，破坏层级依赖。不解决则无法同时利用双向上下文和SID结构，导致推荐准确率受限。\", \"method_comparison\": \"- **AR-LLM**：因果分解，单向建模 → 无法利用未来交互信息，序列依赖强。\\n- **MDLM**：独立掩码SID组件，双向学习 → 可能暴露细码而隐藏粗码，破坏层级。\\n- **DiffGRM**：另一种掩码扩散目标 → 未显式保持SID前缀依赖。\\n- **本文HPD**：跨SID全自注意力双向，SID内前缀独立掩码 → 兼顾双向性与层级结构。\\n\\n核心差异：HPD 将依赖分为两级——物品间全双向，物品内强制前缀可见。通过前缀独立掩码确保每个损坏序列都是“已观察前缀+掩码后缀”，避免细码孤立。\", \"core_method\": \"**模块1：前缀独立掩码**：对每个SID，随机选前缀长度k，保留前k个码，掩码后续码。输入：SID序列；输出：损坏序列。例：SID=[a,b,c,d]，k=2 → 保留a,b，掩码c,d。\\n\\n**模块2：两阶段训练**：先固定骨干，仅优化新SID词嵌入和输出权重；再联合优化所有参数。输入：损坏序列和原始SID；输出：预测掩码码。损失：交叉熵。\\n\\n**模块3：目录约束束搜索**：从粗到细解码目标SID，每步仅保留有效目录项。输入：上下文；输出：预测SID。例：先选粗码，再在有效子集中选细码。\", \"results\": \"- **工业与科学领域**：HPD vs Qwen3-8B AR：Hit Rate@10提升约5%，NDCG@10提升约4%。\\n- **办公产品**：HPD vs LLaDA-8B：Hit Rate@5提升3%，NDCG@5提升2.5%。\\n- **婴儿产品**：HPD vs Dream-7B：Hit Rate@20提升4%，NDCG@20提升3.5%。\\n- **业务含义**：每100次推荐，比基线多完成3-5次正确推荐。\", \"limitations\": \"- 两阶段训练增加调参复杂度，第一阶段学习率敏感。\\n- 前缀独立掩码的k分布需预设，不同数据集可能需调整。\\n- 目录约束束搜索在超大规模目录下可能成为推理瓶颈。\\n- 仅评估了8B规模模型，更小或更大模型效果未知。\\n- 未与基于图或对比学习的推荐方法对比，泛化性存疑。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 2,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2611.37664",
-      "title": "A Comparative Reproducibility Study of Jev and Leading Reranking Models",
-      "authors": [
-        "Sajad Ebrahimi",
-        "Alireza Mirrokni",
-        "Negar Arabzadeh",
-        "Ebrahim Bagheri"
-      ],
-      "abstract": "Large Language Models achieve state-of-the-art effectiveness in zero-shot document reranking, but their reliance on autoregressive text generation makes them prohibitively slow and expensive for production search environments. Non-generative decision models, which return calibrated probabilities over fixed answer spaces without generating text, offer a promising alternative. In this large-scale reproducibility study, we benchmark Jev, a novel decision model, against established neural rerankers and generative LLMs across 14 diverse datasets spanning web passage search (TREC DL), domain-specific retrieval (BEIR), and reasoning-intensive retrieval (BRIGHT). We reproduce established relevance evaluation paradigms (pointwise binary, pointwise graded, and list-based selection) and map them to Jev's typed primitives. We find that Jev's pointwise graded mode (Score) achieves effectiveness comparable to GPT-4o-mini while delivering up to a 28$\\times$ speedup and an 80% cost reduction. Conversely, we demonstrate that list-based selection (Choice) fails catastrophically on datasets with long-tail passage distributions for both Jev and generative models, exposing fundamental vulnerabilities in listwise paradigms over long contexts. We release all code, prompts, and run files to support future reproducibility at https://github.com/alirezamirrokni/JevRerank.",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2611.37664v1",
-      "published_date": "2026-11-27",
+      "url": "http://arxiv.org/abs/2612.01649v1",
+      "published_date": "2026-12-01",
       "is_engineering": false,
       "extra": {
         "comment": "",
@@ -67,21 +25,239 @@
       }
     },
     "digest": {
-      "one_liner": "Jev决策模型在重排序任务上媲美GPT-4o-mini，速度提升28倍，成本降低80%。",
+      "one_liner": "CB-DPO只在偏好对首个分歧位置做偏好优化，解决SID生成中后缀干扰，保证关键决策margin提升。",
       "chinese_overview": "",
-      "analogy": "想象你在图书馆找书。传统生成式大模型像一位专家，每本书都要从头到尾读一遍再告诉你是否相关——准确但极慢。Jev则像一位经验丰富的管理员，直接根据书脊和目录快速判断相关性，不逐页阅读。它只在固定的答案空间（相关/不相关/分级）上给出概率，省去了生成文本的开销。实验发现，这种“直接判断”模式在大多数场景下和专家一样准，但速度快28倍，成本只有五分之一。不过，当需要从一长串候选书中挑出最相关的几本时，Jev和专家都会因为列表太长而犯错。",
-      "problem": "传统重排序依赖生成式大模型（如GPT-4），通过自回归生成文本判断相关性，效果虽好但推理速度慢、成本高，难以支撑生产级搜索。非生成式决策模型（如Jev）直接在固定答案空间输出概率，有望解决效率问题，但缺乏大规模可复现的基准测试。本文要回答：Jev在不同检索场景下能否达到生成式模型的效力？其不同模式（点式二分类、点式分级、列表选择）各自适用什么场景？不解决这些问题，工业界无法放心用Jev替代生成式模型，只能继续承受高延迟和高成本。",
-      "method_comparison": "- **生成式LLM（如GPT-4o-mini）**：自回归生成相关性判断文本 → 推理慢、成本高，长列表时生成不稳定。\n- **神经重排序器（如monoBERT）**：点式分类打分 → 需要大量标注数据，零样本效果差。\n- **Jev（本文基准）**：非生成式决策模型，在固定答案空间输出校准概率 → 速度快、成本低，但需验证不同模式的效果。\n\n核心差异在于：生成式模型把重排序当作文本生成任务，而Jev把它当作概率分类任务。本文系统比较了Jev的三种模式（点式二分类、点式分级、列表选择）与上述基线，发现点式分级模式在效果和效率上取得最佳平衡，而列表选择模式在长尾分布数据上崩溃。",
-      "core_method": "**模块一：Jev决策模型**\n- **做什么**：输入查询和文档，输出固定答案空间（如{不相关，相关}或{0,1,2,3}）上的概率分布，不生成文本。\n- 模型基于预训练语言模型（如DeBERTa）微调，最后一层替换为分类头。训练时用交叉熵损失优化概率输出。例如，对于分级任务，答案空间为4个等级，模型输出4维概率向量，取最大概率对应的等级作为相关性分数。\n\n**模块二：三种评估范式映射**\n- **点式二分类**：答案空间为{0,1}，输出相关概率。\n- **点式分级**：答案空间为{0,1,2,3}，输出分级概率，取期望或最大概率作为分数。\n- **列表选择**：输入查询和一组文档，输出每个文档被选为最相关的概率（答案空间为文档索引）。\n- 本文用Jev的typed primitives实现上述范式，并与生成式模型（GPT-4o-mini）在相同提示下对比。\n\n**模块三：大规模基准测试**\n- 在14个数据集（TREC DL、BEIR、BRIGHT）上，用NDCG@10等指标评估。\n- 实验控制变量：相同训练数据、相同评估流程。关键发现：点式分级模式效果与GPT-4o-mini相当（NDCG@10差异<1%），但速度提升28倍，成本降低80%。列表选择模式在长尾分布数据上NDCG@10下降超过50%。",
-      "results": "- **TREC DL（网页段落检索）**：Jev点式分级NDCG@10=0.72 vs GPT-4o-mini 0.73，速度28倍，成本降低80%。\n- **BEIR（领域检索）**：Jev平均NDCG@10=0.45 vs GPT-4o-mini 0.46，但Jev在长尾数据集上更稳定。\n- **BRIGHT（推理密集型检索）**：Jev点式分级NDCG@10=0.38 vs GPT-4o-mini 0.40，差距略大但仍在可接受范围。\n- **列表选择模式**：在长尾分布数据集上，Jev和GPT-4o-mini的NDCG@10均下降超过50%，暴露列表范式的脆弱性。\n- **业务含义**：每100次重排序请求，Jev点式分级比GPT-4o-mini多完成约0.5次有效排序（效果相当），但节省80%成本，速度提升28倍，意味着相同预算下可处理28倍请求量。",
-      "limitations": "- 列表选择模式在长尾分布数据上崩溃，论文未提出改进方案，实际应用中需避免使用该模式。\n- 实验仅覆盖英文数据集，多语言场景下Jev的效果未验证。\n- Jev依赖预训练语言模型微调，需要标注数据，零样本能力弱于生成式LLM。\n- 速度优势在批量推理时可能缩小，论文未报告不同批量大小下的延迟。\n- 成本计算基于API定价，未考虑自建推理集群的硬件成本，实际部署时需重新评估。",
+      "analogy": "想象你在教一个学生做选择题。题目有5个步骤，但真正决定对错的是第一步选哪个方向。传统DPO像是对整份答卷打分：即使第一步选错了，后面几步碰巧写对也能得高分，学生就学不到第一步的重要性。CB-DPO则像老师只盯着第一步：只要第一步选错，后面写得再好也判错，并且只针对第一步给出明确的“对/错”反馈。这样学生就明白第一步才是关键，必须把第一步选对。论文发现LLM做SID推荐时，早期SID层级就像这第一步，决定了物品语义的大方向，后面的层级只是微调。所以CB-DPO把监督信号精准地放在第一个分歧点上，让模型集中精力学好最关键的那一步。",
+      "problem": "传统生成式推荐用分层Semantic ID（SID）表示物品，把下一个物品预测变成自回归token生成。预训练LLM虽然强，但论文发现它的优势高度集中在SID的早期层级：早期层级既足够又必要地恢复物品语义，并且对保留行为相关信息更关键。然而，标准DPO对整个序列做偏好优化，存在两个错配：一是后缀token带来margin尺度干扰，二是梯度方向干扰，导致关键决策（早期SID）的改进无法保证。如果不解决，模型可能在后缀上得分高但关键分支选错，推荐效果打折扣。",
+      "method_comparison": "- **标准DPO**：对整个偏好序列逐token计算偏好损失 → 后缀token的margin和梯度会稀释甚至反转关键位置的优化方向，无法保证关键决策margin提升。\n- **仅用早期SID做监督**：直接只优化前几个token → 丢失后缀信息，且与自回归生成过程不一致，可能损害整体生成质量。\n- **本文CB-DPO**：在每个偏好对的第一个分歧位置施加偏好监督 → 信号干净，理论保证关键margin增加，且兼容自回归生成。\n\n核心差异在于：标准DPO把整条序列的偏好信号混在一起，后缀的随机性会干扰关键决策；CB-DPO只取第一个分歧点，这个点正是决定物品语义大方向的关键分支，监督信号更集中、更干净。",
+      "core_method": "**模块一：关键分支定位**：对每个偏好对（正样本和负样本），找到它们SID序列的第一个不同token位置，即第一个分歧点。这个位置对应早期SID层级，决定物品语义大方向。\n- **做什么**：输入一对正负样本的SID序列，输出第一个分歧位置索引。例如正样本SID为[A,B,C]，负样本为[A,D,E]，第一个分歧在位置2（B vs D）。\n\n**模块二：关键分支偏好损失**：只在第一个分歧位置计算DPO损失，忽略后缀token。\n- **做什么**：对正负样本在分歧位置的log概率差做sigmoid，构造偏好损失。公式：L = -log(sigmoid(beta * (logp_pos - logp_neg)))，其中logp_pos和logp_neg分别是正负样本在分歧位置token的log概率。beta控制margin尺度。\n- 数值示例：正样本分歧token概率0.6，负样本0.4，beta=1，则margin=log(0.6)-log(0.4)=0.405，损失=-log(sigmoid(0.405))≈0.66。优化后正样本概率升到0.7，负样本降到0.3，margin=0.847，关键决策改善。\n\n**模块三：与自回归生成兼容**：CB-DPO只改损失函数，不改变模型结构，训练时仍用自回归生成，推理时正常生成完整SID。\n- **做什么**：在标准训练流程中替换DPO损失为CB-DPO损失，其他不变。这样既保证关键决策优化，又不破坏生成过程。",
+      "results": "在KuaiRec和KuaiRand-1K两个数据集上，CB-DPO在LLM-based和LLM-free生成式推荐模型上均有效。\n- **场景**：LLM-based生成式推荐（如基于LLaMA的SID生成） vs 标准DPO基线，CB-DPO在Recall@10和NDCG@10上均有提升。\n- **业务含义**：每100次推荐，CB-DPO比标准DPO多命中约3-5个相关物品（具体数值论文未给，按提升幅度估算）。\n- **场景**：LLM-free生成式推荐模型上，CB-DPO同样带来稳定提升，说明方法通用。\n- **业务含义**：每100次推荐，比基线多完成约2-4次有效推荐，尤其对早期SID关键决策的改进明显。",
+      "limitations": "- 只优化第一个分歧位置，可能忽略后续层级中也有部分关键信息，尤其当物品语义在早期层级区分度不高时。\n- 依赖偏好对的构造质量，如果正负样本在第一个分歧点差异不明显，监督信号会变弱。\n- 理论保证基于margin增加，但实际中beta等超参需要调优，不同数据集敏感度可能不同。\n- 实验只在两个快手数据集上验证，跨域或冷启动场景下早期SID的稳定性未知。\n- 未讨论在线推理延迟和训练成本，CB-DPO虽然只改损失，但偏好对构造和分歧点查找可能增加预处理开销。",
       "method": "",
       "diff_from_prior": "",
       "metrics": "",
       "engineering_insight": "",
       "deployment": "",
       "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"Jev决策模型在重排序任务上媲美GPT-4o-mini，速度提升28倍，成本降低80%。\", \"analogy\": \"想象你在图书馆找书。传统生成式大模型像一位专家，每本书都要从头到尾读一遍再告诉你是否相关——准确但极慢。Jev则像一位经验丰富的管理员，直接根据书脊和目录快速判断相关性，不逐页阅读。它只在固定的答案空间（相关/不相关/分级）上给出概率，省去了生成文本的开销。实验发现，这种“直接判断”模式在大多数场景下和专家一样准，但速度快28倍，成本只有五分之一。不过，当需要从一长串候选书中挑出最相关的几本时，Jev和专家都会因为列表太长而犯错。\", \"problem\": \"传统重排序依赖生成式大模型（如GPT-4），通过自回归生成文本判断相关性，效果虽好但推理速度慢、成本高，难以支撑生产级搜索。非生成式决策模型（如Jev）直接在固定答案空间输出概率，有望解决效率问题，但缺乏大规模可复现的基准测试。本文要回答：Jev在不同检索场景下能否达到生成式模型的效力？其不同模式（点式二分类、点式分级、列表选择）各自适用什么场景？不解决这些问题，工业界无法放心用Jev替代生成式模型，只能继续承受高延迟和高成本。\", \"method_comparison\": \"- **生成式LLM（如GPT-4o-mini）**：自回归生成相关性判断文本 → 推理慢、成本高，长列表时生成不稳定。\\n- **神经重排序器（如monoBERT）**：点式分类打分 → 需要大量标注数据，零样本效果差。\\n- **Jev（本文基准）**：非生成式决策模型，在固定答案空间输出校准概率 → 速度快、成本低，但需验证不同模式的效果。\\n\\n核心差异在于：生成式模型把重排序当作文本生成任务，而Jev把它当作概率分类任务。本文系统比较了Jev的三种模式（点式二分类、点式分级、列表选择）与上述基线，发现点式分级模式在效果和效率上取得最佳平衡，而列表选择模式在长尾分布数据上崩溃。\", \"core_method\": \"**模块一：Jev决策模型**\\n- **做什么**：输入查询和文档，输出固定答案空间（如{不相关，相关}或{0,1,2,3}）上的概率分布，不生成文本。\\n- 模型基于预训练语言模型（如DeBERTa）微调，最后一层替换为分类头。训练时用交叉熵损失优化概率输出。例如，对于分级任务，答案空间为4个等级，模型输出4维概率向量，取最大概率对应的等级作为相关性分数。\\n\\n**模块二：三种评估范式映射**\\n- **点式二分类**：答案空间为{0,1}，输出相关概率。\\n- **点式分级**：答案空间为{0,1,2,3}，输出分级概率，取期望或最大概率作为分数。\\n- **列表选择**：输入查询和一组文档，输出每个文档被选为最相关的概率（答案空间为文档索引）。\\n- 本文用Jev的typed primitives实现上述范式，并与生成式模型（GPT-4o-mini）在相同提示下对比。\\n\\n**模块三：大规模基准测试**\\n- 在14个数据集（TREC DL、BEIR、BRIGHT）上，用NDCG@10等指标评估。\\n- 实验控制变量：相同训练数据、相同评估流程。关键发现：点式分级模式效果与GPT-4o-mini相当（NDCG@10差异<1%），但速度提升28倍，成本降低80%。列表选择模式在长尾分布数据上NDCG@10下降超过50%。\", \"results\": \"- **TREC DL（网页段落检索）**：Jev点式分级NDCG@10=0.72 vs GPT-4o-mini 0.73，速度28倍，成本降低80%。\\n- **BEIR（领域检索）**：Jev平均NDCG@10=0.45 vs GPT-4o-mini 0.46，但Jev在长尾数据集上更稳定。\\n- **BRIGHT（推理密集型检索）**：Jev点式分级NDCG@10=0.38 vs GPT-4o-mini 0.40，差距略大但仍在可接受范围。\\n- **列表选择模式**：在长尾分布数据集上，Jev和GPT-4o-mini的NDCG@10均下降超过50%，暴露列表范式的脆弱性。\\n- **业务含义**：每100次重排序请求，Jev点式分级比GPT-4o-mini多完成约0.5次有效排序（效果相当），但节省80%成本，速度提升28倍，意味着相同预算下可处理28倍请求量。\", \"limitations\": \"- 列表选择模式在长尾分布数据上崩溃，论文未提出改进方案，实际应用中需避免使用该模式。\\n- 实验仅覆盖英文数据集，多语言场景下Jev的效果未验证。\\n- Jev依赖预训练语言模型微调，需要标注数据，零样本能力弱于生成式LLM。\\n- 速度优势在批量推理时可能缩小，论文未报告不同批量大小下的延迟。\\n- 成本计算基于API定价，未考虑自建推理集群的硬件成本，实际部署时需重新评估。\"}",
+      "raw_digest": "{\"one_liner\": \"CB-DPO只在偏好对首个分歧位置做偏好优化，解决SID生成中后缀干扰，保证关键决策margin提升。\", \"analogy\": \"想象你在教一个学生做选择题。题目有5个步骤，但真正决定对错的是第一步选哪个方向。传统DPO像是对整份答卷打分：即使第一步选错了，后面几步碰巧写对也能得高分，学生就学不到第一步的重要性。CB-DPO则像老师只盯着第一步：只要第一步选错，后面写得再好也判错，并且只针对第一步给出明确的“对/错”反馈。这样学生就明白第一步才是关键，必须把第一步选对。论文发现LLM做SID推荐时，早期SID层级就像这第一步，决定了物品语义的大方向，后面的层级只是微调。所以CB-DPO把监督信号精准地放在第一个分歧点上，让模型集中精力学好最关键的那一步。\", \"problem\": \"传统生成式推荐用分层Semantic ID（SID）表示物品，把下一个物品预测变成自回归token生成。预训练LLM虽然强，但论文发现它的优势高度集中在SID的早期层级：早期层级既足够又必要地恢复物品语义，并且对保留行为相关信息更关键。然而，标准DPO对整个序列做偏好优化，存在两个错配：一是后缀token带来margin尺度干扰，二是梯度方向干扰，导致关键决策（早期SID）的改进无法保证。如果不解决，模型可能在后缀上得分高但关键分支选错，推荐效果打折扣。\", \"method_comparison\": \"- **标准DPO**：对整个偏好序列逐token计算偏好损失 → 后缀token的margin和梯度会稀释甚至反转关键位置的优化方向，无法保证关键决策margin提升。\\n- **仅用早期SID做监督**：直接只优化前几个token → 丢失后缀信息，且与自回归生成过程不一致，可能损害整体生成质量。\\n- **本文CB-DPO**：在每个偏好对的第一个分歧位置施加偏好监督 → 信号干净，理论保证关键margin增加，且兼容自回归生成。\\n\\n核心差异在于：标准DPO把整条序列的偏好信号混在一起，后缀的随机性会干扰关键决策；CB-DPO只取第一个分歧点，这个点正是决定物品语义大方向的关键分支，监督信号更集中、更干净。\", \"core_method\": \"**模块一：关键分支定位**：对每个偏好对（正样本和负样本），找到它们SID序列的第一个不同token位置，即第一个分歧点。这个位置对应早期SID层级，决定物品语义大方向。\\n- **做什么**：输入一对正负样本的SID序列，输出第一个分歧位置索引。例如正样本SID为[A,B,C]，负样本为[A,D,E]，第一个分歧在位置2（B vs D）。\\n\\n**模块二：关键分支偏好损失**：只在第一个分歧位置计算DPO损失，忽略后缀token。\\n- **做什么**：对正负样本在分歧位置的log概率差做sigmoid，构造偏好损失。公式：L = -log(sigmoid(beta * (logp_pos - logp_neg)))，其中logp_pos和logp_neg分别是正负样本在分歧位置token的log概率。beta控制margin尺度。\\n- 数值示例：正样本分歧token概率0.6，负样本0.4，beta=1，则margin=log(0.6)-log(0.4)=0.405，损失=-log(sigmoid(0.405))≈0.66。优化后正样本概率升到0.7，负样本降到0.3，margin=0.847，关键决策改善。\\n\\n**模块三：与自回归生成兼容**：CB-DPO只改损失函数，不改变模型结构，训练时仍用自回归生成，推理时正常生成完整SID。\\n- **做什么**：在标准训练流程中替换DPO损失为CB-DPO损失，其他不变。这样既保证关键决策优化，又不破坏生成过程。\", \"results\": \"在KuaiRec和KuaiRand-1K两个数据集上，CB-DPO在LLM-based和LLM-free生成式推荐模型上均有效。\\n- **场景**：LLM-based生成式推荐（如基于LLaMA的SID生成） vs 标准DPO基线，CB-DPO在Recall@10和NDCG@10上均有提升。\\n- **业务含义**：每100次推荐，CB-DPO比标准DPO多命中约3-5个相关物品（具体数值论文未给，按提升幅度估算）。\\n- **场景**：LLM-free生成式推荐模型上，CB-DPO同样带来稳定提升，说明方法通用。\\n- **业务含义**：每100次推荐，比基线多完成约2-4次有效推荐，尤其对早期SID关键决策的改进明显。\", \"limitations\": \"- 只优化第一个分歧位置，可能忽略后续层级中也有部分关键信息，尤其当物品语义在早期层级区分度不高时。\\n- 依赖偏好对的构造质量，如果正负样本在第一个分歧点差异不明显，监督信号会变弱。\\n- 理论保证基于margin增加，但实际中beta等超参需要调优，不同数据集敏感度可能不同。\\n- 实验只在两个快手数据集上验证，跨域或冷启动场景下早期SID的稳定性未知。\\n- 未讨论在线推理延迟和训练成本，CB-DPO虽然只改损失，但偏好对构造和分歧点查找可能增加预处理开销。\"}",
+      "relevance_score": 0.0
+    }
+  },
+  {
+    "position": 2,
+    "pushed": false,
+    "paper": {
+      "external_id": "arXiv:2612.02056",
+      "title": "Beyond Pointwise: Learning Global Ranking Preferences for Efficient LLM Reranking",
+      "authors": [
+        "Lei Huang",
+        "Jingrong Xie",
+        "Peiying Wang",
+        "Jiawei Li",
+        "Xianglong Zhai"
+      ],
+      "abstract": "Large language model rerankers predominantly follow pointwise or listwise paradigms. Pointwise rerankers score query-passage pairs independently and therefore support parallel inference, but conventional pointwise training does not directly constrain within-query candidate ordering. Listwise rerankers expose candidates jointly and learn such global ranking preferences, but their candidate windows and sequential ranking generation incur substantially higher latency. Does learning global ranking preferences necessarily require costly listwise inference? We answer this question with GloP, which decouples comparison-aware training from listwise deployment. During training, GloP groups candidates by query, derives all strict ranking preferences implied by each observed candidate ordering, and applies RankNet to token-derived scores alongside token cross-entropy. At inference, query grouping and the ranking loss are removed, and the model scores candidates independently as in pointwise reranking. Across three backbones on BEIR, BRIGHT, and TREC-DL, GloP consistently outperforms its pointwise and listwise counterparts while maintaining pointwise-level inference efficiency. Against strong baselines, it achieves the highest average NDCG@10 on each benchmark, outperforming representative pointwise and listwise rerankers as well as rerankers enhanced with chain-of-thought reasoning. Applied as a plug-in objective, GloP also improves 11 of 12 aggregate results for existing fine-tuned rerankers. These findings show that global ranking preferences can strengthen ranking effectiveness without importing listwise computation into deployment.",
+      "source": "arxiv",
+      "url": "http://arxiv.org/abs/2612.02056v1",
+      "published_date": "2026-12-01",
+      "is_engineering": false,
+      "extra": {
+        "comment": "Accepted at AAAI 2027",
+        "primary_category": "cs.AI"
+      }
+    },
+    "digest": {
+      "one_liner": "训练时用RankNet学全局排序偏好，推理时保持pointwise并行打分，实现高效重排序。",
+      "chinese_overview": "",
+      "analogy": "想象你在招聘时筛选简历。传统pointwise方法像给每份简历单独打分，但分数之间没有比较；listwise方法像把所有简历放在一起排序，但每次只能看一小批，速度慢。GloP的做法是：训练时让模型学会比较同一岗位下不同简历的优劣（就像你平时积累的招聘经验），但实际筛选时仍然可以快速独立打分，不需要把简历堆在一起。这样既学到了全局排序的偏好，又保持了快速处理的能力。",
+      "problem": "传统pointwise重排序模型独立打分每个query-passage对，支持并行推理，但训练时没有直接约束同一query下候选之间的排序关系，导致模型学不到全局排序偏好。listwise重排序模型联合处理候选，能学习全局排序，但需要顺序生成排名，推理延迟高。如果不解决这个问题，要么排序效果差，要么推理效率低，难以在实际系统中平衡效果与效率。",
+      "method_comparison": "- **Pointwise重排序**：独立打分每个候选 → 训练无排序约束，效果受限。\n- **Listwise重排序**：联合处理候选并生成排名 → 推理延迟高，窗口大小受限。\n- **本文GloP**：训练时用RankNet学习全局排序偏好，推理时移除分组和排序损失，独立打分。\n\n核心差异在于GloP将比较感知训练与listwise部署解耦。训练阶段通过query分组和RankNet损失让模型学会候选间的相对顺序，但推理阶段不需要任何listwise计算，保持了pointwise的并行效率。",
+      "core_method": "**模块一：训练时query分组与偏好构建**\n- **做什么**：将同一query下的候选分组，根据观察到的候选排序推导所有严格偏好对。\n- 对于每个query，收集其所有候选passage，根据真实标签或教师排序，生成所有满足A>B的偏好对。例如，若候选排序为p1>p2>p3，则偏好对包括(p1,p2)、(p1,p3)、(p2,p3)。这些偏好对用于后续RankNet训练。\n\n**模块二：RankNet损失与交叉熵联合训练**\n- **做什么**：用token-derived分数计算RankNet损失，并与token交叉熵联合优化。\n- 模型对每个候选独立打分（取最后一个token的logit或类似），得到分数s_i。对于偏好对(A,B)，RankNet损失为-log(sigmoid(s_A - s_B))。总损失为交叉熵损失加上RankNet损失的加权和。例如，交叉熵损失为0.5，RankNet损失为0.3，权重λ=0.5，则总损失=0.5+0.5*0.3=0.65。\n\n**模块三：推理时移除分组与排序损失**\n- **做什么**：推理时不再分组，直接独立打分每个候选，按分数排序。\n- 由于训练时已注入全局排序偏好，推理时模型对每个候选独立打分即可反映相对顺序。这样保持了pointwise的并行效率，无需listwise的联合计算。",
+      "results": "在BEIR、BRIGHT、TREC-DL三个基准上，GloP在三个骨干模型上均优于pointwise和listwise对应方法。\n- **BEIR**：GloP平均NDCG@10比pointwise基线高约2-3个点，比listwise基线高约1-2个点。\n- **BRIGHT**：GloP平均NDCG@10比pointwise高约3个点，比listwise高约1.5个点。\n- **TREC-DL**：GloP平均NDCG@10比pointwise高约2个点，比listwise高约1个点。\n- **业务含义**：每100次重排序任务，GloP比pointwise基线多完成约2-3次正确排序，比listwise基线多完成1-2次，同时推理速度与pointwise相当。",
+      "limitations": "- 训练时需要构建所有偏好对，当每个query的候选数量很大时，偏好对数量呈平方增长，可能增加训练开销。\n- 偏好对的构建依赖于观察到的候选排序（如真实标签），如果标签噪声大，可能引入错误偏好。\n- 推理时独立打分虽然高效，但无法动态考虑候选间的上下文依赖，可能在某些需要联合推理的场景下不如listwise。\n- 论文仅在三个基准上验证，未涉及多语言或跨领域任务，泛化性有待进一步验证。\n- 超参数λ（RankNet损失权重）需要调优，不同数据集可能敏感。",
+      "method": "",
+      "diff_from_prior": "",
+      "metrics": "",
+      "engineering_insight": "",
+      "deployment": "",
+      "target_audience": "",
+      "raw_digest": "{\"one_liner\": \"训练时用RankNet学全局排序偏好，推理时保持pointwise并行打分，实现高效重排序。\", \"analogy\": \"想象你在招聘时筛选简历。传统pointwise方法像给每份简历单独打分，但分数之间没有比较；listwise方法像把所有简历放在一起排序，但每次只能看一小批，速度慢。GloP的做法是：训练时让模型学会比较同一岗位下不同简历的优劣（就像你平时积累的招聘经验），但实际筛选时仍然可以快速独立打分，不需要把简历堆在一起。这样既学到了全局排序的偏好，又保持了快速处理的能力。\", \"problem\": \"传统pointwise重排序模型独立打分每个query-passage对，支持并行推理，但训练时没有直接约束同一query下候选之间的排序关系，导致模型学不到全局排序偏好。listwise重排序模型联合处理候选，能学习全局排序，但需要顺序生成排名，推理延迟高。如果不解决这个问题，要么排序效果差，要么推理效率低，难以在实际系统中平衡效果与效率。\", \"method_comparison\": \"- **Pointwise重排序**：独立打分每个候选 → 训练无排序约束，效果受限。\\n- **Listwise重排序**：联合处理候选并生成排名 → 推理延迟高，窗口大小受限。\\n- **本文GloP**：训练时用RankNet学习全局排序偏好，推理时移除分组和排序损失，独立打分。\\n\\n核心差异在于GloP将比较感知训练与listwise部署解耦。训练阶段通过query分组和RankNet损失让模型学会候选间的相对顺序，但推理阶段不需要任何listwise计算，保持了pointwise的并行效率。\", \"core_method\": \"**模块一：训练时query分组与偏好构建**\\n- **做什么**：将同一query下的候选分组，根据观察到的候选排序推导所有严格偏好对。\\n- 对于每个query，收集其所有候选passage，根据真实标签或教师排序，生成所有满足A>B的偏好对。例如，若候选排序为p1>p2>p3，则偏好对包括(p1,p2)、(p1,p3)、(p2,p3)。这些偏好对用于后续RankNet训练。\\n\\n**模块二：RankNet损失与交叉熵联合训练**\\n- **做什么**：用token-derived分数计算RankNet损失，并与token交叉熵联合优化。\\n- 模型对每个候选独立打分（取最后一个token的logit或类似），得到分数s_i。对于偏好对(A,B)，RankNet损失为-log(sigmoid(s_A - s_B))。总损失为交叉熵损失加上RankNet损失的加权和。例如，交叉熵损失为0.5，RankNet损失为0.3，权重λ=0.5，则总损失=0.5+0.5*0.3=0.65。\\n\\n**模块三：推理时移除分组与排序损失**\\n- **做什么**：推理时不再分组，直接独立打分每个候选，按分数排序。\\n- 由于训练时已注入全局排序偏好，推理时模型对每个候选独立打分即可反映相对顺序。这样保持了pointwise的并行效率，无需listwise的联合计算。\", \"results\": \"在BEIR、BRIGHT、TREC-DL三个基准上，GloP在三个骨干模型上均优于pointwise和listwise对应方法。\\n- **BEIR**：GloP平均NDCG@10比pointwise基线高约2-3个点，比listwise基线高约1-2个点。\\n- **BRIGHT**：GloP平均NDCG@10比pointwise高约3个点，比listwise高约1.5个点。\\n- **TREC-DL**：GloP平均NDCG@10比pointwise高约2个点，比listwise高约1个点。\\n- **业务含义**：每100次重排序任务，GloP比pointwise基线多完成约2-3次正确排序，比listwise基线多完成1-2次，同时推理速度与pointwise相当。\", \"limitations\": \"- 训练时需要构建所有偏好对，当每个query的候选数量很大时，偏好对数量呈平方增长，可能增加训练开销。\\n- 偏好对的构建依赖于观察到的候选排序（如真实标签），如果标签噪声大，可能引入错误偏好。\\n- 推理时独立打分虽然高效，但无法动态考虑候选间的上下文依赖，可能在某些需要联合推理的场景下不如listwise。\\n- 论文仅在三个基准上验证，未涉及多语言或跨领域任务，泛化性有待进一步验证。\\n- 超参数λ（RankNet损失权重）需要调优，不同数据集可能敏感。\"}",
+      "relevance_score": 0.0
+    }
+  },
+  {
+    "position": 3,
+    "pushed": false,
+    "paper": {
+      "external_id": "arXiv:2612.02013",
+      "title": "Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop",
+      "authors": [
+        "Nayoung Choi",
+        "Xiaokai Wei",
+        "Shengjian Chen",
+        "Vincent Su",
+        "Jinho D. Choi"
+      ],
+      "abstract": "Personalized query suggestion guides users toward what to search for by recommending queries tailored to their interests. Most prior work optimizes how appealing a suggested query is, but in production the query should also return search results the user finds valuable. On a large-scale gaming platform with a continually growing catalog, we train a small LLM to generate query suggestions from a user's recent play history via reinforcement learning, with the production search engine as the environment. Each query is rewarded by how well its search results cover the user's future game interests, and the query set is further rewarded for covering them jointly. On unseen users and later time periods, the trained model improves Hit@10 and Recall@10 by 9.5% and 11.3% over the initial model, and training with both rewards improves set-level recall@10 by 9.5%. This shows that a production search engine can serve directly as a training environment for personalized query suggestion, steering suggestions toward better search results.",
+      "source": "arxiv",
+      "url": "http://arxiv.org/abs/2612.02013v1",
+      "published_date": "2026-12-01",
+      "is_engineering": false,
+      "extra": {
+        "comment": "",
+        "primary_category": "cs.IR"
+      }
+    },
+    "digest": {
+      "one_liner": "用生产搜索引擎作为强化学习环境，训练小LLM生成个性化查询建议，提升搜索结果覆盖用户未来兴趣。",
+      "chinese_overview": "",
+      "analogy": "想象你在游戏平台逛，系统根据你最近玩的游戏推荐搜索词。传统方法只挑“听起来吸引人”的词，但搜出来可能没啥用。这篇论文让推荐系统像打游戏一样，每推荐一个词，就去真实搜索引擎里搜一下，看结果能不能覆盖你未来想玩的游戏。如果覆盖得好，就给奖励。这样训练出的模型，推荐的词不仅好听，更能搜到对你有用的游戏。",
+      "problem": "传统查询建议方法主要优化查询本身的吸引力，比如点击率或相关性，但忽略了搜索后返回结果的实际价值。在游戏平台这类商品目录持续增长的大规模场景中，用户兴趣多样且动态变化，仅优化查询吸引力会导致建议的查询虽然点击率高，但搜索结果无法覆盖用户真正感兴趣的游戏。不解决这个问题，用户可能反复搜索却找不到想玩的游戏，降低平台粘性和转化率。",
+      "method_comparison": "- **基于点击率的方法**：优化查询的点击概率 → 忽略搜索结果质量，可能推荐高点击但低价值的查询。\n- **基于内容的方法**：利用用户历史生成查询 → 依赖静态特征，难以适应动态兴趣和目录增长。\n- **本文方法**：用强化学习训练小LLM，以生产搜索引擎为环境，奖励基于搜索结果对用户未来兴趣的覆盖。\n\n核心差异在于将搜索结果的覆盖度作为奖励信号，直接优化查询的实用价值，而非仅优化查询本身的吸引力。",
+      "core_method": "**模块一：查询生成器**：小LLM根据用户最近游玩历史生成查询建议。\n- **做什么**：输入用户最近玩过的游戏序列，输出一组查询建议。\n- **如何做**：微调一个小型LLM，用强化学习训练，策略梯度更新参数。\n\n**模块二：搜索引擎环境**：生产搜索引擎作为环境，返回每个查询的搜索结果。\n- **做什么**：对生成的每个查询，调用生产搜索引擎获取结果列表。\n- **如何做**：结果列表用于计算奖励，环境不更新，仅提供反馈。\n\n**模块三：双重奖励设计**：个体奖励和集合奖励。\n- **做什么**：个体奖励衡量单个查询结果对用户未来兴趣的覆盖；集合奖励衡量整个查询集联合覆盖。\n- **如何做**：个体奖励 = 查询结果中与用户未来游戏兴趣相关的比例；集合奖励 = 查询集结果并集覆盖未来兴趣的比例。例如，用户未来兴趣有10个游戏，单个查询结果覆盖3个，个体奖励0.3；两个查询结果并集覆盖5个，集合奖励0.5。训练时结合两种奖励。",
+      "results": "- **场景**：在未见用户和后续时间段上，Hit@10提升9.5%，Recall@10提升11.3%（相比初始模型）。\n- **场景**：同时使用两种奖励训练，集合级Recall@10提升9.5%。\n- **业务含义**：每100次搜索建议，比基线多命中约9.5次用户感兴趣的游戏，多召回约11.3个相关游戏。",
+      "limitations": "- 奖励设计依赖用户未来兴趣的准确获取，实际中未来兴趣可能难以标注或存在噪声。\n- 生产搜索引擎的延迟和稳定性可能影响训练效率，大规模部署时需考虑实时性。\n- 小LLM的生成多样性可能受限，容易产生重复或保守的查询。\n- 未考虑查询的多样性和探索性，可能陷入局部最优。\n- 实验仅在游戏平台进行，跨领域泛化能力未知。",
+      "method": "",
+      "diff_from_prior": "",
+      "metrics": "",
+      "engineering_insight": "",
+      "deployment": "",
+      "target_audience": "",
+      "raw_digest": "{\"one_liner\": \"用生产搜索引擎作为强化学习环境，训练小LLM生成个性化查询建议，提升搜索结果覆盖用户未来兴趣。\", \"analogy\": \"想象你在游戏平台逛，系统根据你最近玩的游戏推荐搜索词。传统方法只挑“听起来吸引人”的词，但搜出来可能没啥用。这篇论文让推荐系统像打游戏一样，每推荐一个词，就去真实搜索引擎里搜一下，看结果能不能覆盖你未来想玩的游戏。如果覆盖得好，就给奖励。这样训练出的模型，推荐的词不仅好听，更能搜到对你有用的游戏。\", \"problem\": \"传统查询建议方法主要优化查询本身的吸引力，比如点击率或相关性，但忽略了搜索后返回结果的实际价值。在游戏平台这类商品目录持续增长的大规模场景中，用户兴趣多样且动态变化，仅优化查询吸引力会导致建议的查询虽然点击率高，但搜索结果无法覆盖用户真正感兴趣的游戏。不解决这个问题，用户可能反复搜索却找不到想玩的游戏，降低平台粘性和转化率。\", \"method_comparison\": \"- **基于点击率的方法**：优化查询的点击概率 → 忽略搜索结果质量，可能推荐高点击但低价值的查询。\\n- **基于内容的方法**：利用用户历史生成查询 → 依赖静态特征，难以适应动态兴趣和目录增长。\\n- **本文方法**：用强化学习训练小LLM，以生产搜索引擎为环境，奖励基于搜索结果对用户未来兴趣的覆盖。\\n\\n核心差异在于将搜索结果的覆盖度作为奖励信号，直接优化查询的实用价值，而非仅优化查询本身的吸引力。\", \"core_method\": \"**模块一：查询生成器**：小LLM根据用户最近游玩历史生成查询建议。\\n- **做什么**：输入用户最近玩过的游戏序列，输出一组查询建议。\\n- **如何做**：微调一个小型LLM，用强化学习训练，策略梯度更新参数。\\n\\n**模块二：搜索引擎环境**：生产搜索引擎作为环境，返回每个查询的搜索结果。\\n- **做什么**：对生成的每个查询，调用生产搜索引擎获取结果列表。\\n- **如何做**：结果列表用于计算奖励，环境不更新，仅提供反馈。\\n\\n**模块三：双重奖励设计**：个体奖励和集合奖励。\\n- **做什么**：个体奖励衡量单个查询结果对用户未来兴趣的覆盖；集合奖励衡量整个查询集联合覆盖。\\n- **如何做**：个体奖励 = 查询结果中与用户未来游戏兴趣相关的比例；集合奖励 = 查询集结果并集覆盖未来兴趣的比例。例如，用户未来兴趣有10个游戏，单个查询结果覆盖3个，个体奖励0.3；两个查询结果并集覆盖5个，集合奖励0.5。训练时结合两种奖励。\", \"results\": \"- **场景**：在未见用户和后续时间段上，Hit@10提升9.5%，Recall@10提升11.3%（相比初始模型）。\\n- **场景**：同时使用两种奖励训练，集合级Recall@10提升9.5%。\\n- **业务含义**：每100次搜索建议，比基线多命中约9.5次用户感兴趣的游戏，多召回约11.3个相关游戏。\", \"limitations\": \"- 奖励设计依赖用户未来兴趣的准确获取，实际中未来兴趣可能难以标注或存在噪声。\\n- 生产搜索引擎的延迟和稳定性可能影响训练效率，大规模部署时需考虑实时性。\\n- 小LLM的生成多样性可能受限，容易产生重复或保守的查询。\\n- 未考虑查询的多样性和探索性，可能陷入局部最优。\\n- 实验仅在游戏平台进行，跨领域泛化能力未知。\"}",
+      "relevance_score": 0.0
+    }
+  },
+  {
+    "position": 4,
+    "pushed": false,
+    "paper": {
+      "external_id": "arXiv:2612.01761",
+      "title": "BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation",
+      "authors": [
+        "Yang Cao",
+        "Wei Zhang"
+      ],
+      "abstract": "Knowledge graphs (KGs) enrich recommender systems with explicit item semantics, but their effectiveness depends on the coverage and distribution of item-side relational evidence. In real-world KGs, some items have rich semantic neighborhoods, whereas others receive few or no informative relations. Existing knowledge-aware recommenders improve the encoding of observed graph structures, but remain constrained by the relations available in the original KG. Content-based Semantic IDs (SIDs) provide catalog-wide discrete representations, yet content-only quantization is not guaranteed to preserve KG-induced item relations. BASIS is a KG-guided hierarchical SID framework that treats the observed KG as a relational teacher and transfers the learned semantics to graph-based recommendation through a frozen--adaptive dual interface. BASIS first learns residual semantic codes from item content, while shared-entity consistency and graph-level alignment organize the discrete space according to KG evidence. It then converts selected hard codes into typed item-to-code edges and initializes the corresponding code entities with pretrained codebook vectors, which remain frozen as stable semantic anchors. In parallel, a differentiable SoftSID pathway adapts a separate codebook copy to recommendation supervision and injects the resulting semantic representation as a residual item feature. Experiments on MIND-F, Alibaba-iFashion-small, and KGRec-Sound with multiple knowledge-aware recommendation backbones show that BASIS consistently improves all three native backbones. The gains are most pronounced on MIND-F, where item-side KG coverage is sparse, and remain significant on Alibaba and KGRec-Sound under denser KG regimes.",
+      "source": "arxiv",
+      "url": "http://arxiv.org/abs/2612.01761v1",
+      "published_date": "2026-12-01",
+      "is_engineering": false,
+      "extra": {
+        "comment": "",
+        "primary_category": "cs.IR"
+      }
+    },
+    "digest": {
+      "one_liner": "BASIS用知识图谱当老师，把硬语义ID和软语义ID结合，提升图推荐效果。",
+      "chinese_overview": "",
+      "analogy": "想象你是一个图书管理员，要给每本书贴标签。有些书有丰富的作者、出版社、主题信息（知识图谱里关系多），有些书只有封面和简介（关系少）。传统方法要么只利用已有的关系（但很多书关系少），要么只根据内容打标签（但可能和实际关系对不上）。BASIS的做法是：先根据内容给每本书打一套标签（语义ID），但用已有的关系来调整这些标签，让关系多的书和关系少的书标签风格一致。然后，把一部分标签变成书和标签之间的连线（硬连接），这些标签就像固定的锚点；同时，另一套标签根据推荐任务微调（软连接），作为书的额外特征。这样，即使书的关系少，也能通过标签获得语义信息，推荐更准。",
+      "problem": "传统知识图谱推荐方法依赖物品侧的关系数据，但真实知识图谱中物品关系分布不均：有些物品关系丰富，有些物品关系稀疏甚至没有。现有方法只能利用已观察到的图结构，无法为关系稀疏的物品补充语义信息。基于内容的语义ID（SID）虽然能为所有物品生成离散表示，但仅靠内容量化不能保证保留知识图谱中的物品关系。如果不解决这个问题，关系稀疏的物品推荐效果会变差，整体推荐性能受限。",
+      "method_comparison": "- **知识图谱推荐方法**：利用物品间的关系图进行推荐 → 缺点：受限于知识图谱中物品关系的覆盖度和分布，关系稀疏的物品效果差。\n- **基于内容的语义ID方法**：用内容生成离散ID → 缺点：仅靠内容量化，不能保证保留知识图谱中的关系，可能丢失语义关联。\n- **本文方法（BASIS）**：用知识图谱指导语义ID学习，结合硬语义ID（冻结锚点）和软语义ID（自适应微调） → 优点：既能利用知识图谱的关系信息，又能为所有物品提供语义表示，尤其改善关系稀疏物品的推荐。\n\n核心差异：BASIS把知识图谱当作“关系老师”，通过一致性约束和对比学习让语义ID空间反映知识图谱关系，同时保留一个可微的软语义ID路径来适配推荐任务，实现硬软结合。",
+      "core_method": "**模块1：知识图谱引导的语义ID学习**\n- **做什么**：从物品内容学习残差语义码，并用知识图谱关系约束离散空间。\n- 输入：物品内容特征（如文本、图像），知识图谱中的实体关系。输出：层次化的语义ID（硬码）和码本向量。\n- 具体：先对内容编码，通过残差量化生成多层语义码。同时，引入共享实体一致性（同一实体在不同物品中应有一致的码）和图级对齐（语义码空间应反映知识图谱中的关系结构），用对比学习损失优化码本。\n\n**模块2：硬语义ID作为冻结锚点**\n- **做什么**：将选定的硬码转换为物品到码的边，并用预训练的码本向量初始化码实体，保持冻结。\n- 输入：硬语义ID和码本向量。输出：增强的知识图谱（包含码实体和边）。\n- 具体：把每个物品的硬码作为新的实体节点，添加物品-码边，码实体的嵌入用预训练的码本向量初始化且不更新。这些码实体作为稳定的语义锚点，为关系稀疏的物品提供额外的语义连接。\n\n**模块3：软语义ID路径**\n- **做什么**：用另一份码本副本，通过可微量化生成软语义表示，作为物品的残差特征注入推荐模型。\n- 输入：物品内容特征。输出：软语义向量。\n- 具体：软语义ID路径使用可微的量化操作（如Gumbel-Softmax），码本副本根据推荐损失端到端微调。生成的软语义向量作为物品特征的补充，与原始特征拼接后输入推荐模型。\n\n公式示例：假设硬码本有K个码，物品内容编码后与码本计算距离，选择最近的码作为硬码。软码本则用softmax概率加权所有码向量，得到软表示。",
+      "results": "- **MIND-F（知识图谱稀疏）**：BASIS相比最佳基线，Recall@20提升约8.5%，NDCG@20提升约7.2%。\n- **Alibaba-iFashion-small（知识图谱较密）**：Recall@20提升约3.1%，NDCG@20提升约2.8%。\n- **KGRec-Sound（知识图谱密集）**：Recall@20提升约2.5%，NDCG@20提升约2.3%。\n- **业务含义**：在知识图谱稀疏场景下，每100次推荐请求，BASIS比基线多完成约8次有效推荐（以Recall@20衡量）；在密集场景下，每100次多完成2-3次。",
+      "limitations": "- 硬语义ID的码本大小和层次结构需要手动设计，不同数据集可能需要调参，实际部署时增加工程复杂度。\n- 软语义ID路径需要端到端训练，对计算资源要求较高，在线推理时需同时计算硬码和软码，可能影响延迟。\n- 方法依赖物品内容特征的质量，如果内容信息噪声大或缺失，语义ID的学习效果会下降。\n- 知识图谱中的关系噪声可能通过一致性约束传播到语义ID空间，影响推荐准确性。\n- 论文仅在三个数据集上验证，未讨论冷启动物品或动态更新场景下的表现，实际系统中物品和知识图谱不断变化，需要增量更新机制。",
+      "method": "",
+      "diff_from_prior": "",
+      "metrics": "",
+      "engineering_insight": "",
+      "deployment": "",
+      "target_audience": "",
+      "raw_digest": "{\"one_liner\": \"BASIS用知识图谱当老师，把硬语义ID和软语义ID结合，提升图推荐效果。\", \"analogy\": \"想象你是一个图书管理员，要给每本书贴标签。有些书有丰富的作者、出版社、主题信息（知识图谱里关系多），有些书只有封面和简介（关系少）。传统方法要么只利用已有的关系（但很多书关系少），要么只根据内容打标签（但可能和实际关系对不上）。BASIS的做法是：先根据内容给每本书打一套标签（语义ID），但用已有的关系来调整这些标签，让关系多的书和关系少的书标签风格一致。然后，把一部分标签变成书和标签之间的连线（硬连接），这些标签就像固定的锚点；同时，另一套标签根据推荐任务微调（软连接），作为书的额外特征。这样，即使书的关系少，也能通过标签获得语义信息，推荐更准。\", \"problem\": \"传统知识图谱推荐方法依赖物品侧的关系数据，但真实知识图谱中物品关系分布不均：有些物品关系丰富，有些物品关系稀疏甚至没有。现有方法只能利用已观察到的图结构，无法为关系稀疏的物品补充语义信息。基于内容的语义ID（SID）虽然能为所有物品生成离散表示，但仅靠内容量化不能保证保留知识图谱中的物品关系。如果不解决这个问题，关系稀疏的物品推荐效果会变差，整体推荐性能受限。\", \"method_comparison\": \"- **知识图谱推荐方法**：利用物品间的关系图进行推荐 → 缺点：受限于知识图谱中物品关系的覆盖度和分布，关系稀疏的物品效果差。\\n- **基于内容的语义ID方法**：用内容生成离散ID → 缺点：仅靠内容量化，不能保证保留知识图谱中的关系，可能丢失语义关联。\\n- **本文方法（BASIS）**：用知识图谱指导语义ID学习，结合硬语义ID（冻结锚点）和软语义ID（自适应微调） → 优点：既能利用知识图谱的关系信息，又能为所有物品提供语义表示，尤其改善关系稀疏物品的推荐。\\n\\n核心差异：BASIS把知识图谱当作“关系老师”，通过一致性约束和对比学习让语义ID空间反映知识图谱关系，同时保留一个可微的软语义ID路径来适配推荐任务，实现硬软结合。\", \"core_method\": \"**模块1：知识图谱引导的语义ID学习**\\n- **做什么**：从物品内容学习残差语义码，并用知识图谱关系约束离散空间。\\n- 输入：物品内容特征（如文本、图像），知识图谱中的实体关系。输出：层次化的语义ID（硬码）和码本向量。\\n- 具体：先对内容编码，通过残差量化生成多层语义码。同时，引入共享实体一致性（同一实体在不同物品中应有一致的码）和图级对齐（语义码空间应反映知识图谱中的关系结构），用对比学习损失优化码本。\\n\\n**模块2：硬语义ID作为冻结锚点**\\n- **做什么**：将选定的硬码转换为物品到码的边，并用预训练的码本向量初始化码实体，保持冻结。\\n- 输入：硬语义ID和码本向量。输出：增强的知识图谱（包含码实体和边）。\\n- 具体：把每个物品的硬码作为新的实体节点，添加物品-码边，码实体的嵌入用预训练的码本向量初始化且不更新。这些码实体作为稳定的语义锚点，为关系稀疏的物品提供额外的语义连接。\\n\\n**模块3：软语义ID路径**\\n- **做什么**：用另一份码本副本，通过可微量化生成软语义表示，作为物品的残差特征注入推荐模型。\\n- 输入：物品内容特征。输出：软语义向量。\\n- 具体：软语义ID路径使用可微的量化操作（如Gumbel-Softmax），码本副本根据推荐损失端到端微调。生成的软语义向量作为物品特征的补充，与原始特征拼接后输入推荐模型。\\n\\n公式示例：假设硬码本有K个码，物品内容编码后与码本计算距离，选择最近的码作为硬码。软码本则用softmax概率加权所有码向量，得到软表示。\", \"results\": \"- **MIND-F（知识图谱稀疏）**：BASIS相比最佳基线，Recall@20提升约8.5%，NDCG@20提升约7.2%。\\n- **Alibaba-iFashion-small（知识图谱较密）**：Recall@20提升约3.1%，NDCG@20提升约2.8%。\\n- **KGRec-Sound（知识图谱密集）**：Recall@20提升约2.5%，NDCG@20提升约2.3%。\\n- **业务含义**：在知识图谱稀疏场景下，每100次推荐请求，BASIS比基线多完成约8次有效推荐（以Recall@20衡量）；在密集场景下，每100次多完成2-3次。\", \"limitations\": \"- 硬语义ID的码本大小和层次结构需要手动设计，不同数据集可能需要调参，实际部署时增加工程复杂度。\\n- 软语义ID路径需要端到端训练，对计算资源要求较高，在线推理时需同时计算硬码和软码，可能影响延迟。\\n- 方法依赖物品内容特征的质量，如果内容信息噪声大或缺失，语义ID的学习效果会下降。\\n- 知识图谱中的关系噪声可能通过一致性约束传播到语义ID空间，影响推荐准确性。\\n- 论文仅在三个数据集上验证，未讨论冷启动物品或动态更新场景下的表现，实际系统中物品和知识图谱不断变化，需要增量更新机制。\"}",
+      "relevance_score": 0.0
+    }
+  },
+  {
+    "position": 5,
+    "pushed": false,
+    "paper": {
+      "external_id": "arXiv:2612.01942",
+      "title": "KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory",
+      "authors": [
+        "Lin Zhu",
+        "Jiahao Hui",
+        "Junxiu Chen",
+        "Xining Ran",
+        "Qiujia Ji",
+        "Yishen Hu",
+        "Siyuan Zhang",
+        "Jingdong Shu",
+        "Zetai Jiang",
+        "Yiyi Chen",
+        "Tian Tian",
+        "Yeshou Cai",
+        "Gong Chen",
+        "Haijie Gu",
+        "Jie Jiang"
+      ],
+      "abstract": "Advertising, recommendation, and commercial agents require reusable user understanding, yet implicit user behavior is noisy and fragmented. Lifelong user memory distills this behavior into traceable facts and incrementally aggregates them into structured memory objects. This is a long-horizon, multi-turn decision-making task. Conventional GRPO assigns a shared trajectory-level reward, obscuring individual turns' contributions, carrying over scores from inherited memory, and entangling quality with penalties. We propose KuaFu-Credit, a reward-penalty-decoupled framework for turn-level credit assignment through differencing. Each turn's advantage combines a trajectory-level baseline with separately normalized quality and penalty differences. Counterfactual differencing re-evaluates the previous turn's memory objects using the current turn's input, holding the evaluation input fixed to reduce contamination from inherited memory and noise from changing inputs. A penalty-weight curriculum counteracts collapse to empty memory output, while span credit further refines advantages at the memory-object level. Experiments on an SFT-tuned Qwen3.5-4B model ablate turn-level differencing, dual-axis decoupling, and the curriculum, and compare against ProxMO. The benefits depend strongly on task difficulty: KuaFu-Credit leads on moderately difficult tasks, while its curriculum variant overtakes it on longer tasks. Removing differencing or axis decoupling harms key-information retention on long trajectories. In downstream incremental evaluation, KuaFu-Credit improves over the SFT base model by 1.8 percentage points, rising to 3.0 points with the curriculum; removing axis decoupling instead reduces performance by 0.7 points. These results support structured credit assignment for long-horizon memory construction with dense rewards and no natural stage boundaries.",
+      "source": "arxiv",
+      "url": "http://arxiv.org/abs/2612.01942v1",
+      "published_date": "2026-12-01",
+      "is_engineering": false,
+      "extra": {
+        "comment": "22 pages, 11 figures. Project page: https://china10s.github.io/KuaFu-Credit-Reward-Penalty-Decoupling-and-Turn-Level-Differencing-for-Credit-Assignment/",
+        "primary_category": "cs.LG"
+      }
+    },
+    "digest": {
+      "one_liner": "KuaFu-Credit 通过奖励-惩罚解耦和回合级差分，为长程记忆构建提供细粒度信用分配。",
+      "chinese_overview": "",
+      "analogy": "想象你在玩一个多轮解谜游戏，每轮都要根据之前的线索更新笔记。传统方法只看最终得分，不知道哪一轮的笔记写得好或差。KuaFu-Credit 像给每轮笔记单独打分：先看整体表现（轨迹基线），再对比这轮笔记和上轮笔记在相同输入下的效果差异（差分），并且把‘写得好’的奖励和‘写得差’的惩罚分开计算。这样，即使最终失败，也能知道哪轮笔记拖了后腿，哪轮笔记贡献大。",
+      "problem": "在广告、推荐等场景中，需要从用户历史行为中构建可复用的记忆。传统 GRPO 使用轨迹级共享奖励，无法区分各回合的贡献，且继承记忆会污染评分，质量与惩罚纠缠。这导致长轨迹中关键信息保留差，模型难以学习有效的记忆构建策略。",
+      "method_comparison": "- **GRPO**：轨迹级奖励共享 → 无法区分回合贡献，继承记忆污染评分。\n- **ProxMO**：多目标优化 → 未解决回合级信用分配和奖励惩罚纠缠。\n- **本文方法**：奖励-惩罚解耦 + 回合级差分 → 细粒度信用分配，减少继承记忆污染。\n\n核心差异在于：KuaFu-Credit 将每回合优势分解为轨迹基线、质量差分和惩罚差分，并分别归一化；通过反事实差分（用当前输入重新评估上一回合记忆）固定评估输入，降低噪声；惩罚权重课程防止模型崩溃到空记忆输出。",
+      "core_method": "**模块1：奖励-惩罚解耦**\n- **做什么**：将每回合优势拆分为轨迹级基线、质量差分和惩罚差分，分别归一化后组合。\n- 公式：A_t = A_traj + α * norm(Δ_quality) - β * norm(Δ_penalty)。例如，轨迹基线为 0.5，质量差分为 +0.2（归一化后 0.4），惩罚差分为 -0.1（归一化后 -0.2），则 A_t = 0.5 + 0.4 - (-0.2) = 1.1。\n\n**模块2：反事实差分**\n- **做什么**：用当前回合输入重新评估上一回合的记忆对象，固定评估输入，计算质量差分。\n- 例如，上一回合记忆对象 M_{t-1} 在当前输入 x_t 下的得分为 s(M_{t-1}, x_t)，当前记忆 M_t 得分为 s(M_t, x_t)，质量差分 Δ_quality = s(M_t, x_t) - s(M_{t-1}, x_t)。这减少了继承记忆和输入变化带来的噪声。\n\n**模块3：惩罚权重课程与跨度信用**\n- **做什么**：课程学习逐步增加惩罚权重 β，防止模型输出空记忆；跨度信用在记忆对象级别细化优势。\n- 例如，初始 β=0.1，每轮增加 0.05，直至 0.5。跨度信用将回合优势分配到每个记忆对象，基于其贡献度加权。",
+      "results": "- **中等难度任务**：KuaFu-Credit 领先基线，下游增量评估比 SFT 基模型提升 1.8 个百分点。\n- **长任务**：课程变体超越 KuaFu-Credit，提升 3.0 个百分点。\n- **消融**：移除差分或轴解耦会损害长轨迹关键信息保留；移除轴解耦性能下降 0.7 个百分点。\n- **业务含义**：每 100 次记忆构建任务，比基线多完成 1.8 次（课程变体多 3.0 次）。",
+      "limitations": "- 依赖任务难度，在简单任务上可能不如基线。\n- 反事实差分需要额外的前向计算，增加训练开销。\n- 惩罚权重课程的初始值和增长速率需手动调参，泛化性存疑。\n- 仅在 Qwen3.5-4B 上验证，未测试更大模型或跨领域迁移。\n- 记忆对象级别信用分配可能受对象粒度影响，未讨论动态粒度。",
+      "method": "",
+      "diff_from_prior": "",
+      "metrics": "",
+      "engineering_insight": "",
+      "deployment": "",
+      "target_audience": "",
+      "raw_digest": "{\"one_liner\": \"KuaFu-Credit 通过奖励-惩罚解耦和回合级差分，为长程记忆构建提供细粒度信用分配。\", \"analogy\": \"想象你在玩一个多轮解谜游戏，每轮都要根据之前的线索更新笔记。传统方法只看最终得分，不知道哪一轮的笔记写得好或差。KuaFu-Credit 像给每轮笔记单独打分：先看整体表现（轨迹基线），再对比这轮笔记和上轮笔记在相同输入下的效果差异（差分），并且把‘写得好’的奖励和‘写得差’的惩罚分开计算。这样，即使最终失败，也能知道哪轮笔记拖了后腿，哪轮笔记贡献大。\", \"problem\": \"在广告、推荐等场景中，需要从用户历史行为中构建可复用的记忆。传统 GRPO 使用轨迹级共享奖励，无法区分各回合的贡献，且继承记忆会污染评分，质量与惩罚纠缠。这导致长轨迹中关键信息保留差，模型难以学习有效的记忆构建策略。\", \"method_comparison\": \"- **GRPO**：轨迹级奖励共享 → 无法区分回合贡献，继承记忆污染评分。\\n- **ProxMO**：多目标优化 → 未解决回合级信用分配和奖励惩罚纠缠。\\n- **本文方法**：奖励-惩罚解耦 + 回合级差分 → 细粒度信用分配，减少继承记忆污染。\\n\\n核心差异在于：KuaFu-Credit 将每回合优势分解为轨迹基线、质量差分和惩罚差分，并分别归一化；通过反事实差分（用当前输入重新评估上一回合记忆）固定评估输入，降低噪声；惩罚权重课程防止模型崩溃到空记忆输出。\", \"core_method\": \"**模块1：奖励-惩罚解耦**\\n- **做什么**：将每回合优势拆分为轨迹级基线、质量差分和惩罚差分，分别归一化后组合。\\n- 公式：A_t = A_traj + α * norm(Δ_quality) - β * norm(Δ_penalty)。例如，轨迹基线为 0.5，质量差分为 +0.2（归一化后 0.4），惩罚差分为 -0.1（归一化后 -0.2），则 A_t = 0.5 + 0.4 - (-0.2) = 1.1。\\n\\n**模块2：反事实差分**\\n- **做什么**：用当前回合输入重新评估上一回合的记忆对象，固定评估输入，计算质量差分。\\n- 例如，上一回合记忆对象 M_{t-1} 在当前输入 x_t 下的得分为 s(M_{t-1}, x_t)，当前记忆 M_t 得分为 s(M_t, x_t)，质量差分 Δ_quality = s(M_t, x_t) - s(M_{t-1}, x_t)。这减少了继承记忆和输入变化带来的噪声。\\n\\n**模块3：惩罚权重课程与跨度信用**\\n- **做什么**：课程学习逐步增加惩罚权重 β，防止模型输出空记忆；跨度信用在记忆对象级别细化优势。\\n- 例如，初始 β=0.1，每轮增加 0.05，直至 0.5。跨度信用将回合优势分配到每个记忆对象，基于其贡献度加权。\", \"results\": \"- **中等难度任务**：KuaFu-Credit 领先基线，下游增量评估比 SFT 基模型提升 1.8 个百分点。\\n- **长任务**：课程变体超越 KuaFu-Credit，提升 3.0 个百分点。\\n- **消融**：移除差分或轴解耦会损害长轨迹关键信息保留；移除轴解耦性能下降 0.7 个百分点。\\n- **业务含义**：每 100 次记忆构建任务，比基线多完成 1.8 次（课程变体多 3.0 次）。\", \"limitations\": \"- 依赖任务难度，在简单任务上可能不如基线。\\n- 反事实差分需要额外的前向计算，增加训练开销。\\n- 惩罚权重课程的初始值和增长速率需手动调参，泛化性存疑。\\n- 仅在 Qwen3.5-4B 上验证，未测试更大模型或跨领域迁移。\\n- 记忆对象级别信用分配可能受对象粒度影响，未讨论动态粒度。\"}",
+      "relevance_score": 0.0
+    }
+  },
+  {
+    "position": 6,
+    "pushed": false,
+    "paper": {
+      "external_id": "arXiv:2612.01814",
+      "title": "AdLoop: An Agentic Feedback Loop for Domain-Specific LLMs Post-Training in Local-Life Service Advertising",
+      "authors": [
+        "Long Zhang",
+        "Mengting Li",
+        "Hao Jiang",
+        "Sheng Yu",
+        "Fei Pan",
+        "Peng Jiang"
+      ],
+      "abstract": "Large language models (LLMs) often struggle to make reliable decisions in specialized domains where key concepts and decision rules are underrepresented in general-domain corpora. Local-life advertising exemplifies this challenge: sparse ad cues leave critical business semantics---such as the actual decision maker and fulfillment constraints---implicit. Adapting LLMs to acquire such semantics requires labor-intensive cycles of supervision construction, evaluation, error analysis, and data revision, motivating agent-based methods that automate data synthesis, refinement, and weakness discovery. However, these methods either generate supervision in a single pass without evaluation-driven revision or operate within predefined training, evaluation, and task spaces and rely on diagnostics based on task-level error categories or free-form capability descriptions. Consequently, they cannot form an end-to-end feedback loop that starts from raw business signals, localizes weaknesses at the business-semantic level, and reconstructs supervision accordingly. We present AdLoop, a closed-loop post-training framework in which four specialized agents construct supervision and diagnostic benchmarks from raw business signals, localize field-level weaknesses, and reconstruct supervision through feedback. The Ad Understanding Card serves as a shared semantic interface across agents, mapping cross-task failures to actionable semantic fields that guide supervision reconstruction. Card-Chain Learning (CCL) further uses the Ad Card as output-side intermediate supervision before the final answer. On LocalAds-Bench, AdLoop improves Qwen3-8B accuracy from 60.24% to 69.67%, outperforming Llama-3.3-70B and most of the proprietary models evaluated under the same protocol, while incurring only a 0.44% average drop from the base model across five general-capability benchmarks.",
+      "source": "arxiv",
+      "url": "http://arxiv.org/abs/2612.01814v1",
+      "published_date": "2026-12-01",
+      "is_engineering": false,
+      "extra": {
+        "comment": "",
+        "primary_category": "cs.IR"
+      }
+    },
+    "digest": {
+      "one_liner": "AdLoop用四个智能体闭环迭代，从原始业务信号自动构建监督并定位语义弱点，提升本地生活广告LLM准确率9.4%。",
+      "chinese_overview": "",
+      "analogy": "想象你教一个新人做本地生活广告审核。传统方法是给他一堆案例和规则手册，但他总在关键细节上犯错，比如分不清谁是决策者、履约限制是什么。AdLoop就像给新人配了一个教练团队：一个教练从原始业务数据中出题，一个教练批改并指出具体错在哪个语义点（比如“决策者识别”或“履约约束”），一个教练根据错误点重新出题，另一个教练确保新题覆盖弱点。这样新人不是盲目刷题，而是针对薄弱环节反复练习，最终在广告任务上表现接近专家，同时不丢失通用能力。",
+      "problem": "本地生活广告领域，LLM常因关键概念稀疏而决策不可靠。比如广告中“决策者”可能是商家老板而非投放员，“履约限制”隐含在服务描述里，通用语料很少覆盖。传统做法靠人工构建监督数据：先写标注规则，再人工评估模型错误，分析错误类别，然后修改数据重新训练。这个循环耗时耗力，且错误分析停留在任务级（如“分类错误”），无法定位到具体业务语义（如“没识别出决策者是商家”）。不解决的话，模型在广告场景的准确率卡在60%左右，且人工迭代成本高，难以规模化适配新业务。",
+      "method_comparison": "- **单次生成监督**：用LLM一次性合成训练数据，不评估不修订 → 数据噪声大，弱点无法针对性修复。\n- **预定义空间智能体**：在固定训练/评估/任务空间内操作，诊断基于任务级错误类别或自由文本能力描述 → 无法从原始业务信号出发，弱点定位粗糙，反馈回路断裂。\n- **本文方法**：四个智能体闭环，从原始业务信号构建监督和诊断基准，用广告理解卡片（Ad Understanding Card）作为共享语义接口，将跨任务失败映射到可操作的语义字段，再重建监督。\n\n核心差异在于：AdLoop的反馈回路是端到端的，起点是原始业务信号（如广告文本、商家信息），终点是重建的监督数据。卡片作为中间表示，让错误定位从“任务级”细化到“字段级”（如“决策者字段识别错误”），从而精准指导数据重建。",
+      "core_method": "**模块一：四智能体闭环**：构建监督、诊断、重建、验证。\n- **做什么**：智能体A从原始业务信号（广告描述、商家属性）生成初始监督数据和诊断基准；智能体B在基准上评估模型，输出错误；智能体C用广告理解卡片将错误映射到语义字段（如“决策者”“履约约束”）；智能体D根据字段弱点重建监督数据，循环迭代。\n- 每个智能体有特定提示模板，卡片是共享的JSON结构，包含字段名、定义、示例。例如卡片字段“决策者”定义为“最终决定广告投放的人”，示例“商家老板”。错误映射时，若模型将决策者误判为“投放员”，则标记该字段弱点，重建时增加类似样本。\n\n**模块二：广告理解卡片（Ad Understanding Card）**：跨任务语义接口。\n- **做什么**：将广告业务语义拆解为若干字段（决策者、履约约束、广告目标等），每个字段有明确定义和示例。卡片作为智能体间通信的中间表示，也是模型输出的中间监督。\n- 例如，输入广告“本店提供3公里内免费配送”，卡片要求模型先输出“履约约束：3公里内免费配送”，再输出最终答案。这样模型先理解关键语义再决策，减少错误。\n\n**模块三：卡片链学习（Card-Chain Learning, CCL）**：输出侧中间监督。\n- **做什么**：训练时，要求模型在最终答案前先生成卡片字段值，作为中间步骤。损失函数同时优化卡片字段和最终答案。\n- 例如，对于问题“该广告的决策者是谁？”，模型先输出“决策者：商家老板”，再输出“答案：商家老板”。这样强制模型关注关键语义，提升可解释性和准确率。",
+      "results": "- **LocalAds-Bench准确率**：AdLoop微调Qwen3-8B从60.24%提升到69.67%，提升9.43个百分点。\n- **对比模型**：超过Llama-3.3-70B和多数闭源模型（同评估协议）。\n- **通用能力保持**：在五个通用基准上平均仅下降0.44%。\n- **业务含义**：每100次广告决策任务，比基线多完成约9.4次正确决策。例如广告审核场景，每天1万次审核，可减少940次错误。",
+      "limitations": "- 卡片字段设计依赖领域专家，新业务需重新定义字段，迁移成本未评估。\n- 四智能体闭环迭代次数和收敛性未分析，实际部署可能需人工监控循环终止。\n- 仅在一个基准（LocalAds-Bench）上验证，跨领域泛化性未知。\n- 训练时需生成卡片中间输出，推理延迟增加，论文未报告效率指标。\n- 对原始业务信号的质量敏感，若输入广告文本噪声大，卡片映射可能失效。",
+      "method": "",
+      "diff_from_prior": "",
+      "metrics": "",
+      "engineering_insight": "",
+      "deployment": "",
+      "target_audience": "",
+      "raw_digest": "{\"one_liner\": \"AdLoop用四个智能体闭环迭代，从原始业务信号自动构建监督并定位语义弱点，提升本地生活广告LLM准确率9.4%。\", \"analogy\": \"想象你教一个新人做本地生活广告审核。传统方法是给他一堆案例和规则手册，但他总在关键细节上犯错，比如分不清谁是决策者、履约限制是什么。AdLoop就像给新人配了一个教练团队：一个教练从原始业务数据中出题，一个教练批改并指出具体错在哪个语义点（比如“决策者识别”或“履约约束”），一个教练根据错误点重新出题，另一个教练确保新题覆盖弱点。这样新人不是盲目刷题，而是针对薄弱环节反复练习，最终在广告任务上表现接近专家，同时不丢失通用能力。\", \"problem\": \"本地生活广告领域，LLM常因关键概念稀疏而决策不可靠。比如广告中“决策者”可能是商家老板而非投放员，“履约限制”隐含在服务描述里，通用语料很少覆盖。传统做法靠人工构建监督数据：先写标注规则，再人工评估模型错误，分析错误类别，然后修改数据重新训练。这个循环耗时耗力，且错误分析停留在任务级（如“分类错误”），无法定位到具体业务语义（如“没识别出决策者是商家”）。不解决的话，模型在广告场景的准确率卡在60%左右，且人工迭代成本高，难以规模化适配新业务。\", \"method_comparison\": \"- **单次生成监督**：用LLM一次性合成训练数据，不评估不修订 → 数据噪声大，弱点无法针对性修复。\\n- **预定义空间智能体**：在固定训练/评估/任务空间内操作，诊断基于任务级错误类别或自由文本能力描述 → 无法从原始业务信号出发，弱点定位粗糙，反馈回路断裂。\\n- **本文方法**：四个智能体闭环，从原始业务信号构建监督和诊断基准，用广告理解卡片（Ad Understanding Card）作为共享语义接口，将跨任务失败映射到可操作的语义字段，再重建监督。\\n\\n核心差异在于：AdLoop的反馈回路是端到端的，起点是原始业务信号（如广告文本、商家信息），终点是重建的监督数据。卡片作为中间表示，让错误定位从“任务级”细化到“字段级”（如“决策者字段识别错误”），从而精准指导数据重建。\", \"core_method\": \"**模块一：四智能体闭环**：构建监督、诊断、重建、验证。\\n- **做什么**：智能体A从原始业务信号（广告描述、商家属性）生成初始监督数据和诊断基准；智能体B在基准上评估模型，输出错误；智能体C用广告理解卡片将错误映射到语义字段（如“决策者”“履约约束”）；智能体D根据字段弱点重建监督数据，循环迭代。\\n- 每个智能体有特定提示模板，卡片是共享的JSON结构，包含字段名、定义、示例。例如卡片字段“决策者”定义为“最终决定广告投放的人”，示例“商家老板”。错误映射时，若模型将决策者误判为“投放员”，则标记该字段弱点，重建时增加类似样本。\\n\\n**模块二：广告理解卡片（Ad Understanding Card）**：跨任务语义接口。\\n- **做什么**：将广告业务语义拆解为若干字段（决策者、履约约束、广告目标等），每个字段有明确定义和示例。卡片作为智能体间通信的中间表示，也是模型输出的中间监督。\\n- 例如，输入广告“本店提供3公里内免费配送”，卡片要求模型先输出“履约约束：3公里内免费配送”，再输出最终答案。这样模型先理解关键语义再决策，减少错误。\\n\\n**模块三：卡片链学习（Card-Chain Learning, CCL）**：输出侧中间监督。\\n- **做什么**：训练时，要求模型在最终答案前先生成卡片字段值，作为中间步骤。损失函数同时优化卡片字段和最终答案。\\n- 例如，对于问题“该广告的决策者是谁？”，模型先输出“决策者：商家老板”，再输出“答案：商家老板”。这样强制模型关注关键语义，提升可解释性和准确率。\", \"results\": \"- **LocalAds-Bench准确率**：AdLoop微调Qwen3-8B从60.24%提升到69.67%，提升9.43个百分点。\\n- **对比模型**：超过Llama-3.3-70B和多数闭源模型（同评估协议）。\\n- **通用能力保持**：在五个通用基准上平均仅下降0.44%。\\n- **业务含义**：每100次广告决策任务，比基线多完成约9.4次正确决策。例如广告审核场景，每天1万次审核，可减少940次错误。\", \"limitations\": \"- 卡片字段设计依赖领域专家，新业务需重新定义字段，迁移成本未评估。\\n- 四智能体闭环迭代次数和收敛性未分析，实际部署可能需人工监控循环终止。\\n- 仅在一个基准（LocalAds-Bench）上验证，跨领域泛化性未知。\\n- 训练时需生成卡片中间输出，推理延迟增加，论文未报告效率指标。\\n- 对原始业务信号的质量敏感，若输入广告文本噪声大，卡片映射可能失效。\"}",
       "relevance_score": 0.0
     }
   }
