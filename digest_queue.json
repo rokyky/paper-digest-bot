@@ -87,7 +87,7 @@
   },
   {
     "position": 3,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.02013",
       "title": "Personalized Query Suggestion via Reinforcement Learning with a Production Search Engine in the Loop",
