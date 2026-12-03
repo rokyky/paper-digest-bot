@@ -129,7 +129,7 @@
   },
   {
     "position": 4,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.01761",
       "title": "BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation",
