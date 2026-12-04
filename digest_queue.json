@@ -223,7 +223,7 @@
   },
   {
     "position": 6,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.03596",
       "title": "ENCORE: Private Retrieval Beyond Vector Similarity",
