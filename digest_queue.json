@@ -180,7 +180,7 @@
   },
   {
     "position": 5,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.03416",
       "title": "Hypergraph Reasoning and Clustering-based Aspect Enhancement for Explainable Recommendation",
