@@ -49,7 +49,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.03806",
       "title": "REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance",
