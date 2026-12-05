@@ -41,7 +41,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.05551",
       "title": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval",
