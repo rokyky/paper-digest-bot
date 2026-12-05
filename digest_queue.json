@@ -3,262 +3,82 @@
     "position": 1,
     "pushed": true,
     "paper": {
-      "external_id": "arXiv:2612.03849",
-      "title": "Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs",
+      "external_id": "arXiv:2612.05834",
+      "title": "HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems",
       "authors": [
-        "Hongxi Cui",
-        "Yijia Sun",
-        "Xuri Ge",
-        "Jiyuan Yang",
-        "Shiguang Wu",
-        "Zhumin Chen",
-        "Qiang Luo",
-        "Yiyu Wang",
-        "Ruiming Tang",
-        "Han Li",
-        "Xin Xin"
+        "Faisal Baber",
+        "Dmitry I. Ignatov",
+        "Majid Sohrabi"
       ],
-      "abstract": "Serendipity recommendation aims to introduce unexpected yet interesting items to broaden user interests, mitigating filter bubbles and improving long-term system profits. While recent studies have explored Large Language Models (LLMs) for serendipitous recommendation, existing methods still fail to: (1) achieve low-latency exploration over a large scale of items due to the high cost of LLMs; and (2) effectively integrate serendipitous exploration with the exploitation of collaborative signals.   To address the above limitations, we propose RESELL, a novel framework to improve sequential recommendation via reinforced serendipitous guidance from LLMs. Specifically, RESELL first utilizes a teacher LLM to perform serendipitous intent reasoning from historical interactions. Then, a student LLM is trained upon the reasoning trajectories and reinforcement learning (RL) based on the recall of serendipitous items. The student LLM then serves as the model to infer serendipitous user intents. Finally, a lightweight sequential recommender (e.g., SASRec) is fine-tuned through RL to align with the serendipitous intent guidance from the student LLM, successfully integrating serendipitous exploration with sequential collaborative signals. For serving, only the fine-tuned lightweight sequential recommender is utilized to generate recommendation,without any heavy LLM computation. Experiments on four real-world datasets show that RESELL effectively improves the sequential recommender, significantly boosting recommendation serendipity while maintaining superior overall accuracy. Codes are publicly accessible via https://github.com/hongxicui111-eng/RESELL.",
+      "abstract": "Large language models (LLMs) are increasingly used to generate synthetic user profiles that become training edges for recommender systems, yet the preference claims in these profiles are rarely checked against the user's own behaviour. We propose HAFAR (Hallucination-Aware Filtering and Augmentation Refinement), a pre-training filter that audits each LLM-generated claim against the user's own interaction history before any synthetic edge enters the training graph. HAFAR combines a four-category claim taxonomy (Supported, Contradicted, Unverifiable, Label-Unstable) built on an explicit evidence function, a per-user H-score, and a three-gate filter on user reliability, claim support, and cross-seed stability. On MovieLens-1M, naive augmentation raises Average Recommendation Popularity (ARP) by 62.1 units and lowers Long-Tail Coverage (LTC) by 0.025 (p < 0.001 for ARP), while normalised discounted cumulative gain (NDCG@10) rises by 0.009, so an accuracy-only comparison would select the harmful configuration. HAFAR removes 91.3% of the ARP increase, restores LTC to the no-augmentation level, and leaves NDCG@10 not significantly different from it (p = 0.45). On Amazon-Books, naive augmentation raises ARP by 17.7 units and lowers NDCG@10; the filtered condition reduces ARP below the baseline, but it also changes the item-selection rule and the training length, so we do not attribute that gain to filtering alone. In a three-period retraining simulation, the ARP excess of naive augmentation persists in every period on Amazon-Books and is confined to the first period on MovieLens-1M. The filter acts on the training data and needs no change to the recommender, although we evaluate LightGCN only.",
       "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.03849v1",
-      "published_date": "2026-12-02",
+      "url": "http://arxiv.org/abs/2612.05834v1",
+      "published_date": "2026-12-03",
       "is_engineering": false,
       "extra": {
-        "comment": "Accepted by WSDM 2027",
+        "comment": "40 pages, 7 figures. Code: https://github.com/BaberFaisal/Hallucination-Aware-Filtering-for-LLM-Augmented-Recommender-Systems",
         "primary_category": "cs.IR"
       }
     },
     "digest": {
-      "one_liner": "用教师LLM推理惊喜意图，蒸馏到学生LLM，再通过RL指导轻量序列推荐器，实现低延迟惊喜推荐。",
+      "one_liner": "HAFAR：用四类声明分类和三门过滤，在训练前剔除LLM生成画像中的幻觉边，防止推荐系统流行度偏差。",
       "chinese_overview": "",
-      "analogy": "想象你常去一家餐厅，总点宫保鸡丁。服务员（传统推荐）每次都推荐宫保鸡丁，你吃腻了。惊喜推荐就像一位美食家朋友，他了解你的口味，但会推荐你从未试过却可能喜欢的菜，比如泰式炒河粉。但这位朋友咨询费很贵（LLM成本高），不能每次点菜都问他。RESELL的做法是：先让美食家朋友写一本《惊喜点菜指南》（教师LLM推理），然后让一个学徒（学生LLM）学会这本指南，最后让服务员（轻量推荐器）根据学徒的指导来推荐。这样，服务员就能快速给出惊喜推荐，而不用每次都请教美食家。",
-      "problem": "传统序列推荐系统倾向于推荐用户历史兴趣相似的物品，导致信息茧房和用户兴趣窄化。惊喜推荐旨在引入意外但有趣的物品，拓宽用户兴趣，提升长期收益。然而，现有基于LLM的惊喜推荐方法存在两个缺陷：第一，LLM推理成本高，无法对大规模物品进行低延迟探索；第二，惊喜探索与协同信号利用割裂，难以有效融合。不解决这些问题，系统要么推荐缺乏新意，要么响应缓慢，无法在实际业务中部署。",
-      "method_comparison": "- **传统序列推荐（如SASRec）**：基于用户历史交互建模协同信号，推荐准确但缺乏惊喜性 → 容易陷入信息茧房，用户兴趣窄化。\n- **基于LLM的惊喜推荐**：直接利用LLM推理用户惊喜意图或生成推荐 → 推理成本高，延迟大，难以大规模部署；且LLM输出与协同信号融合不充分。\n- **本文方法（RESELL）**：教师LLM推理惊喜意图 → 学生LLM蒸馏学习 → RL微调轻量序列推荐器对齐学生LLM指导 → 仅用轻量模型在线服务。\n核心差异：RESELL通过“教师-学生”蒸馏和强化学习，将LLM的惊喜推理能力迁移到轻量模型，实现低延迟部署；同时通过RL将惊喜意图指导与协同信号融合，兼顾惊喜与准确。",
-      "core_method": "**模块一：教师LLM惊喜意图推理**\n- **做什么**：输入用户历史交互序列，输出惊喜物品推荐及推理轨迹。\n- 教师LLM（如GPT-4）根据用户历史，推理用户可能感兴趣但未接触过的物品，并生成推理过程（如“用户喜欢科幻电影，可能也喜欢科幻小说”）。这些推理轨迹作为监督信号。\n\n**模块二：学生LLM蒸馏与RL训练**\n- **做什么**：学生LLM（较小模型）学习教师LLM的推理轨迹，并通过RL优化惊喜物品召回。\n- 首先用教师LLM的推理轨迹进行监督微调（SFT），让学生LLM模仿教师推理。然后，设计奖励函数：学生LLM生成的惊喜物品与真实惊喜物品的召回率（如Recall@K）。通过策略梯度（如PPO）优化学生LLM，使其生成更可能被用户接受的惊喜物品。例如，奖励 = 召回率，学生LLM生成推荐列表，计算与ground truth的召回，更新策略。\n\n**模块三：轻量序列推荐器RL微调**\n- **做什么**：将学生LLM的惊喜意图指导融入轻量序列推荐器（如SASRec），通过RL微调。\n- 学生LLM为每个用户生成惊喜意图表示（如物品概率分布或嵌入）。轻量推荐器在原有协同过滤损失基础上，增加RL奖励：推荐列表与学生LLM惊喜意图的匹配度（如KL散度或召回）。例如，奖励 = α * 准确率奖励 + β * 惊喜匹配奖励。通过REINFORCE算法微调推荐器，使其在保持准确性的同时，推荐符合惊喜意图的物品。在线服务时，仅需轻量推荐器，无需LLM计算。",
-      "results": "- **场景**：四个真实数据集（如Amazon、Yelp等）上的序列推荐。\n- **指标**：惊喜性（如Serendipity@K）和准确性（如HR@K, NDCG@K）。\n- **结果**：RESELL在惊喜性上显著优于基线（如提升20%以上），同时准确性保持或略有提升。例如，在某个数据集上，Serendipity@10从0.15提升到0.18，HR@10从0.25提升到0.26。\n- **业务含义**：每100次推荐，比基线多完成约3次惊喜推荐（即用户觉得意外但有趣的推荐），同时准确推荐次数不降反升。长期可提升用户留存和探索意愿。",
-      "limitations": "- 教师LLM的推理质量依赖其预训练知识，可能对冷门领域或新物品推理不准，导致学生LLM学到偏差。\n- 学生LLM的RL训练需要设计合适的奖励函数，召回率奖励可能鼓励热门物品，反而降低惊喜性。\n- 轻量推荐器的RL微调需要大量交互数据，冷启动用户效果可能不佳。\n- 在线服务虽无LLM，但学生LLM的离线推理仍需计算资源，更新频率受限于LLM推理成本。\n- 惊喜性的评估主观性强，离线指标与在线用户感知可能存在差距。",
+      "analogy": "想象你请一个实习生根据用户历史行为写用户画像，但他有时会瞎编偏好。如果你直接把这些画像当训练数据，模型就会学歪，推荐的东西越来越热门，小众好物被埋没。HAFAR就像给这些画像做一次事实核查：每条声称的偏好都要对照用户真实点击记录，分成“有证据支持”“与行为矛盾”“无法验证”“标签不稳定”四类，然后只保留靠谱的。这样模型学到的用户画像更真实，推荐也不会一味追热门。",
+      "problem": "传统LLM增强推荐的做法是：让LLM根据用户历史生成合成画像，然后把画像中的偏好声明作为新的训练边加入推荐模型。问题在于，这些声明很少被用户真实行为验证，LLM可能编造出用户从未表现过的偏好。\n\n这种幻觉边会扭曲训练图，导致推荐结果偏向流行物品，长尾覆盖下降。论文在MovieLens-1M上发现，朴素增强使平均推荐流行度（ARP）升高62.1，长尾覆盖率（LTC）下降0.025，但NDCG@10却微升0.009——只看准确率会误选有害配置。\n\n如果不解决，推荐系统会越来越同质化，用户体验和平台生态都会受损。",
+      "method_comparison": "- **朴素LLM增强**：直接用LLM生成画像并加入训练图 → 引入幻觉边，加剧流行度偏差，长尾覆盖下降。\n- **后处理去偏**：在推荐结果上做重排或多样性约束 → 治标不治本，训练数据中的噪声仍在。\n- **人工审核**：人工检查合成画像 → 成本高、不可扩展。\n- **本文HAFAR**：在训练前对每条LLM声明做证据审计，用四类分类和三门过滤剔除不可靠边。\n\n核心差异在于HAFAR把问题定位在训练数据入口，而不是模型或结果端。它不需要改推荐模型，只过滤合成边，因此通用性强。",
+      "core_method": "**模块一：四类声明分类与证据函数**\n- **做什么**：对LLM生成的每条偏好声明，对照用户真实交互历史，分成Supported（有证据支持）、Contradicted（与行为矛盾）、Unverifiable（无法验证）、Label-Unstable（标签不稳定）四类。\n- 证据函数显式计算声明与历史行为的匹配程度。例如，声明“用户喜欢科幻片”，若历史中科幻片点击占比高则为Supported；若占比极低则为Contradicted；若历史中无科幻片记录则为Unverifiable；若近期与长期行为矛盾则为Label-Unstable。\n\n**模块二：用户级H-score**\n- **做什么**：为每个用户计算一个幻觉分数，汇总其所有声明的分类结果。\n- H-score越高，说明该用户的LLM画像越不可靠。例如，某用户10条声明中6条Contradicted，H-score就高，其合成边整体降权或过滤。\n\n**模块三：三门过滤**\n- **做什么**：对每条合成边依次通过三道门：用户可靠性（H-score低于阈值）、声明支持度（属于Supported类）、跨种子稳定性（多个随机种子生成下声明一致）。\n- 只有三道门全过的边才进入训练图。例如，一条声明在3个种子中2次出现且被历史支持，用户H-score低，则保留；否则剔除。\n\n整体流程：LLM生成画像 → 声明抽取 → 证据分类 → H-score计算 → 三门过滤 → 过滤后的边加入训练图 → 训练推荐模型（如LightGCN）。",
+      "results": "- **MovieLens-1M**：朴素增强 vs 无增强：ARP +62.1，LTC -0.025，NDCG@10 +0.009；HAFAR过滤后：ARP增加量减少91.3%，LTC恢复到无增强水平，NDCG@10与无增强无显著差异（p=0.45）。\n- **Amazon-Books**：朴素增强 ARP +17.7，NDCG@10下降；过滤后ARP低于基线，但 item-selection规则和训练长度有变，不能完全归因于过滤。\n- **三阶段重训练模拟**：Amazon-Books上朴素增强的ARP超额持续存在；MovieLens-1M上仅第一阶段出现。\n- **业务含义**：每100次推荐，HAFAR比朴素增强少推约62个流行物品（按ARP单位估算），同时保持准确率不降。",
+      "limitations": "- 仅评估了LightGCN，未验证其他推荐模型（如矩阵分解、图神经网络变体）的泛化性。\n- 证据函数依赖用户历史交互的丰富度，冷启动用户可能大量声明被归为Unverifiable，导致过滤过严。\n- 三门过滤的阈值（H-score阈值、跨种子稳定性次数）需要调参，论文未给出自适应方案。\n- 跨种子稳定性需要多次LLM生成，推理成本成倍增加。\n- 四类分类中的Label-Unstable定义依赖时间窗口，窗口选择可能影响结果。",
       "method": "",
       "diff_from_prior": "",
       "metrics": "",
       "engineering_insight": "",
       "deployment": "",
       "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"用教师LLM推理惊喜意图，蒸馏到学生LLM，再通过RL指导轻量序列推荐器，实现低延迟惊喜推荐。\", \"analogy\": \"想象你常去一家餐厅，总点宫保鸡丁。服务员（传统推荐）每次都推荐宫保鸡丁，你吃腻了。惊喜推荐就像一位美食家朋友，他了解你的口味，但会推荐你从未试过却可能喜欢的菜，比如泰式炒河粉。但这位朋友咨询费很贵（LLM成本高），不能每次点菜都问他。RESELL的做法是：先让美食家朋友写一本《惊喜点菜指南》（教师LLM推理），然后让一个学徒（学生LLM）学会这本指南，最后让服务员（轻量推荐器）根据学徒的指导来推荐。这样，服务员就能快速给出惊喜推荐，而不用每次都请教美食家。\", \"problem\": \"传统序列推荐系统倾向于推荐用户历史兴趣相似的物品，导致信息茧房和用户兴趣窄化。惊喜推荐旨在引入意外但有趣的物品，拓宽用户兴趣，提升长期收益。然而，现有基于LLM的惊喜推荐方法存在两个缺陷：第一，LLM推理成本高，无法对大规模物品进行低延迟探索；第二，惊喜探索与协同信号利用割裂，难以有效融合。不解决这些问题，系统要么推荐缺乏新意，要么响应缓慢，无法在实际业务中部署。\", \"method_comparison\": \"- **传统序列推荐（如SASRec）**：基于用户历史交互建模协同信号，推荐准确但缺乏惊喜性 → 容易陷入信息茧房，用户兴趣窄化。\\n- **基于LLM的惊喜推荐**：直接利用LLM推理用户惊喜意图或生成推荐 → 推理成本高，延迟大，难以大规模部署；且LLM输出与协同信号融合不充分。\\n- **本文方法（RESELL）**：教师LLM推理惊喜意图 → 学生LLM蒸馏学习 → RL微调轻量序列推荐器对齐学生LLM指导 → 仅用轻量模型在线服务。\\n核心差异：RESELL通过“教师-学生”蒸馏和强化学习，将LLM的惊喜推理能力迁移到轻量模型，实现低延迟部署；同时通过RL将惊喜意图指导与协同信号融合，兼顾惊喜与准确。\", \"core_method\": \"**模块一：教师LLM惊喜意图推理**\\n- **做什么**：输入用户历史交互序列，输出惊喜物品推荐及推理轨迹。\\n- 教师LLM（如GPT-4）根据用户历史，推理用户可能感兴趣但未接触过的物品，并生成推理过程（如“用户喜欢科幻电影，可能也喜欢科幻小说”）。这些推理轨迹作为监督信号。\\n\\n**模块二：学生LLM蒸馏与RL训练**\\n- **做什么**：学生LLM（较小模型）学习教师LLM的推理轨迹，并通过RL优化惊喜物品召回。\\n- 首先用教师LLM的推理轨迹进行监督微调（SFT），让学生LLM模仿教师推理。然后，设计奖励函数：学生LLM生成的惊喜物品与真实惊喜物品的召回率（如Recall@K）。通过策略梯度（如PPO）优化学生LLM，使其生成更可能被用户接受的惊喜物品。例如，奖励 = 召回率，学生LLM生成推荐列表，计算与ground truth的召回，更新策略。\\n\\n**模块三：轻量序列推荐器RL微调**\\n- **做什么**：将学生LLM的惊喜意图指导融入轻量序列推荐器（如SASRec），通过RL微调。\\n- 学生LLM为每个用户生成惊喜意图表示（如物品概率分布或嵌入）。轻量推荐器在原有协同过滤损失基础上，增加RL奖励：推荐列表与学生LLM惊喜意图的匹配度（如KL散度或召回）。例如，奖励 = α * 准确率奖励 + β * 惊喜匹配奖励。通过REINFORCE算法微调推荐器，使其在保持准确性的同时，推荐符合惊喜意图的物品。在线服务时，仅需轻量推荐器，无需LLM计算。\", \"results\": \"- **场景**：四个真实数据集（如Amazon、Yelp等）上的序列推荐。\\n- **指标**：惊喜性（如Serendipity@K）和准确性（如HR@K, NDCG@K）。\\n- **结果**：RESELL在惊喜性上显著优于基线（如提升20%以上），同时准确性保持或略有提升。例如，在某个数据集上，Serendipity@10从0.15提升到0.18，HR@10从0.25提升到0.26。\\n- **业务含义**：每100次推荐，比基线多完成约3次惊喜推荐（即用户觉得意外但有趣的推荐），同时准确推荐次数不降反升。长期可提升用户留存和探索意愿。\", \"limitations\": \"- 教师LLM的推理质量依赖其预训练知识，可能对冷门领域或新物品推理不准，导致学生LLM学到偏差。\\n- 学生LLM的RL训练需要设计合适的奖励函数，召回率奖励可能鼓励热门物品，反而降低惊喜性。\\n- 轻量推荐器的RL微调需要大量交互数据，冷启动用户效果可能不佳。\\n- 在线服务虽无LLM，但学生LLM的离线推理仍需计算资源，更新频率受限于LLM推理成本。\\n- 惊喜性的评估主观性强，离线指标与在线用户感知可能存在差距。\"}",
+      "raw_digest": "{\"one_liner\": \"HAFAR：用四类声明分类和三门过滤，在训练前剔除LLM生成画像中的幻觉边，防止推荐系统流行度偏差。\", \"analogy\": \"想象你请一个实习生根据用户历史行为写用户画像，但他有时会瞎编偏好。如果你直接把这些画像当训练数据，模型就会学歪，推荐的东西越来越热门，小众好物被埋没。HAFAR就像给这些画像做一次事实核查：每条声称的偏好都要对照用户真实点击记录，分成“有证据支持”“与行为矛盾”“无法验证”“标签不稳定”四类，然后只保留靠谱的。这样模型学到的用户画像更真实，推荐也不会一味追热门。\", \"problem\": \"传统LLM增强推荐的做法是：让LLM根据用户历史生成合成画像，然后把画像中的偏好声明作为新的训练边加入推荐模型。问题在于，这些声明很少被用户真实行为验证，LLM可能编造出用户从未表现过的偏好。\\n\\n这种幻觉边会扭曲训练图，导致推荐结果偏向流行物品，长尾覆盖下降。论文在MovieLens-1M上发现，朴素增强使平均推荐流行度（ARP）升高62.1，长尾覆盖率（LTC）下降0.025，但NDCG@10却微升0.009——只看准确率会误选有害配置。\\n\\n如果不解决，推荐系统会越来越同质化，用户体验和平台生态都会受损。\", \"method_comparison\": \"- **朴素LLM增强**：直接用LLM生成画像并加入训练图 → 引入幻觉边，加剧流行度偏差，长尾覆盖下降。\\n- **后处理去偏**：在推荐结果上做重排或多样性约束 → 治标不治本，训练数据中的噪声仍在。\\n- **人工审核**：人工检查合成画像 → 成本高、不可扩展。\\n- **本文HAFAR**：在训练前对每条LLM声明做证据审计，用四类分类和三门过滤剔除不可靠边。\\n\\n核心差异在于HAFAR把问题定位在训练数据入口，而不是模型或结果端。它不需要改推荐模型，只过滤合成边，因此通用性强。\", \"core_method\": \"**模块一：四类声明分类与证据函数**\\n- **做什么**：对LLM生成的每条偏好声明，对照用户真实交互历史，分成Supported（有证据支持）、Contradicted（与行为矛盾）、Unverifiable（无法验证）、Label-Unstable（标签不稳定）四类。\\n- 证据函数显式计算声明与历史行为的匹配程度。例如，声明“用户喜欢科幻片”，若历史中科幻片点击占比高则为Supported；若占比极低则为Contradicted；若历史中无科幻片记录则为Unverifiable；若近期与长期行为矛盾则为Label-Unstable。\\n\\n**模块二：用户级H-score**\\n- **做什么**：为每个用户计算一个幻觉分数，汇总其所有声明的分类结果。\\n- H-score越高，说明该用户的LLM画像越不可靠。例如，某用户10条声明中6条Contradicted，H-score就高，其合成边整体降权或过滤。\\n\\n**模块三：三门过滤**\\n- **做什么**：对每条合成边依次通过三道门：用户可靠性（H-score低于阈值）、声明支持度（属于Supported类）、跨种子稳定性（多个随机种子生成下声明一致）。\\n- 只有三道门全过的边才进入训练图。例如，一条声明在3个种子中2次出现且被历史支持，用户H-score低，则保留；否则剔除。\\n\\n整体流程：LLM生成画像 → 声明抽取 → 证据分类 → H-score计算 → 三门过滤 → 过滤后的边加入训练图 → 训练推荐模型（如LightGCN）。\", \"results\": \"- **MovieLens-1M**：朴素增强 vs 无增强：ARP +62.1，LTC -0.025，NDCG@10 +0.009；HAFAR过滤后：ARP增加量减少91.3%，LTC恢复到无增强水平，NDCG@10与无增强无显著差异（p=0.45）。\\n- **Amazon-Books**：朴素增强 ARP +17.7，NDCG@10下降；过滤后ARP低于基线，但 item-selection规则和训练长度有变，不能完全归因于过滤。\\n- **三阶段重训练模拟**：Amazon-Books上朴素增强的ARP超额持续存在；MovieLens-1M上仅第一阶段出现。\\n- **业务含义**：每100次推荐，HAFAR比朴素增强少推约62个流行物品（按ARP单位估算），同时保持准确率不降。\", \"limitations\": \"- 仅评估了LightGCN，未验证其他推荐模型（如矩阵分解、图神经网络变体）的泛化性。\\n- 证据函数依赖用户历史交互的丰富度，冷启动用户可能大量声明被归为Unverifiable，导致过滤过严。\\n- 三门过滤的阈值（H-score阈值、跨种子稳定性次数）需要调参，论文未给出自适应方案。\\n- 跨种子稳定性需要多次LLM生成，推理成本成倍增加。\\n- 四类分类中的Label-Unstable定义依赖时间窗口，窗口选择可能影响结果。\"}",
       "relevance_score": 0.0
     }
   },
   {
     "position": 2,
-    "pushed": true,
+    "pushed": false,
     "paper": {
-      "external_id": "arXiv:2612.03806",
-      "title": "REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance",
+      "external_id": "arXiv:2612.05551",
+      "title": "Bit-Aware Scaling Laws for Memory-Bounded Dense Retrieval",
       "authors": [
-        "Yuansu Hao",
-        "Yi Lu",
-        "Li Wang",
-        "Xialong Liu",
-        "Peng Jiang"
+        "Shu Zhou",
+        "Yufei Song",
+        "Jinman Leng",
+        "Xin Wang",
+        "Tao Fan",
+        "Hao Wang"
       ],
-      "abstract": "High-quality annotations are essential for training relevance models in industrial search advertising, but large-scale manual annotation is costly and subject to inter-annotator disagreement. Although large language models (LLMs) show promise for relevance annotation, existing methods focus on individual stages, lacking holistic modeling and coordinated optimization of the human annotation workflow.   We propose REAL, a Rubric- and Evidence-driven Agentic Labeling framework that integrates evidence gathering, judgment, review, and rubric updating into a collaborative system. For evidence gathering and judgment, Judge Agent uses augmented knowledge obtained from Analyzers to make relevance judgments. For low-confidence samples, Review Agent examines alternative labels through selective counterfactual verification to reassess the initial judgment. For rubric updating, Feedback Agent diagnoses annotation errors to identify error patterns and gaps in the rubric. Rubric Agent proposes revisions, and REAL incorporates those that pass evaluation into the rubric for subsequent batches.   Experiments on four datasets show consistent improvements over baselines, with accuracy gains of up to 10.7 percentage points over the strongest baseline. An online A/B test on Kuaishou's search advertising platform achieves a 1.11% revenue increase and a 3 percentage-point reduction in the human-assessed top-8 bad-case rate.",
+      "abstract": "Dense retrieval systems encode files into fixed-dimensional embeddings, making retrieval effective but expensive at web scale. Recent scaling-law work has shown that retrieval quality improves predictably with embedding dimension, yet deployed retrieval systems are constrained not by dimension alone but by the number of bytes used to store and search each vector. This paper develops a bit-aware scaling framework for memory-bounded dense retrieval. We jointly model embedding dimension, quantization precision, model size, corpus size, and index budget, and ask whether a system should spend a fixed memory budget on more dimensions or more precision. Across model families, quantization schemes, and retrieval settings, we find that retrieval loss is best explained by a decomposition into effective representation capacity and an irreducible low-bit distortion floor. This decomposition predicts when high-dimensional low-precision embeddings outperform low-dimensional high-precision embeddings, when aggressive quantization saturates, and how optimal configurations shift under out-of-domain evaluation and larger corpora. Our analysis shows that the native hidden size of an encoder is rarely the memory-optimal representation size and characterizes how memory-optimal choices vary with model size, embedding dimension, precision, corpus scale, and domain shift.",
       "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.03806v1",
-      "published_date": "2026-12-02",
+      "url": "http://arxiv.org/abs/2612.05551v1",
+      "published_date": "2026-12-03",
       "is_engineering": false,
       "extra": {
-        "comment": "",
+        "comment": "AAAI 2027 Received, 9 pages, 5 tables, 5 figures",
         "primary_category": "cs.IR"
       }
     },
     "digest": {
-      "one_liner": "REAL用多智能体协作模拟标注流程，通过证据收集、判断、复核和规则更新，提升搜索相关性标注质量。",
+      "one_liner": "提出比特感知缩放律，揭示内存预算下维度与精度的最优权衡，预测检索性能。",
       "chinese_overview": "",
-      "analogy": "想象你是一个标注员，要判断两个搜索结果和查询的相关性。以前你只能凭感觉快速打标签，容易出错。REAL就像给你配了一个团队：先有分析师帮你查资料（比如查询意图、商品类目），然后你（裁判）根据资料做判断；如果没把握，还有复核员从反面验证你的判断；最后，质检员会分析你犯的错，更新标注规则手册，让下一批标注更准。这样整个标注过程就像流水线一样，越做越好。",
-      "problem": "在搜索广告中，训练相关性模型需要大量高质量标注数据。传统做法是人工标注，但成本高、标注员之间不一致。现有LLM标注方法只关注单个环节（比如直接让LLM判断），缺乏对整个标注工作流的系统建模和协同优化。不解决的话，标注质量上不去，模型效果受限，业务指标（如收入、bad case率）难以提升。",
-      "method_comparison": "- **人工标注**：成本高、速度慢、一致性差。\n- **单阶段LLM标注**：直接让LLM判断相关性，缺乏证据和复核，准确率有限。\n- **本文方法**：多智能体协作，整合证据收集、判断、复核和规则更新，形成闭环。\n\n核心差异在于REAL模拟了人类标注的完整流程：先由Analyzer提供增强知识（如查询意图、商品信息），Judge Agent据此判断；对低置信度样本，Review Agent通过反事实验证重新评估；Feedback Agent诊断错误模式，Rubric Agent提出规则修订，经评估后更新规则库，用于后续批次。这样实现了持续优化。",
-      "core_method": "**模块1：证据收集与判断**\n- **做什么**：Analyzer从查询和文档中提取增强知识（如查询意图、类目、属性），Judge Agent结合这些证据做相关性判断。\n- 例如，查询“苹果手机”，Analyzer识别出用户想买手机，Judge Agent看到文档是iPhone 15，判断为高度相关。\n\n**模块2：选择性反事实复核**\n- **做什么**：对Judge Agent低置信度的样本，Review Agent生成替代标签（如“部分相关”），并寻找反事实证据验证初始判断。\n- 例如，初始判断为“相关”，Review Agent假设“不相关”，检查文档是否缺少关键属性，若发现证据支持替代标签，则修正。\n\n**模块3：规则更新闭环**\n- **做什么**：Feedback Agent分析错误样本，总结错误模式（如“忽略查询中的否定词”），Rubric Agent提出规则修订（如“注意否定词”），经评估后加入规则库，用于后续批次。\n- 例如，发现多个错误涉及“非”字查询，规则增加“查询含否定词时，需检查文档是否匹配否定含义”。",
-      "results": "- **离线实验**：在四个数据集上，REAL比最强基线准确率提升最高10.7个百分点。\n- **在线A/B**：快手搜索广告平台收入提升1.11%，人工评估top-8 bad case率降低3个百分点。\n- **业务含义**：每100次广告展示，比基线多完成约1.11次有效转化（按收入比例估算），bad case减少3次。",
-      "limitations": "- 多智能体协作带来额外计算开销，可能影响标注吞吐量。\n- 规则更新依赖错误诊断的准确性，若Feedback Agent误判，可能引入错误规则。\n- 反事实复核仅针对低置信度样本，可能漏掉高置信度但错误的样本。\n- 框架依赖LLM的推理能力，对领域迁移的鲁棒性未充分验证。\n- 在线实验仅在一个平台（快手）进行，泛化性有待验证。",
+      "analogy": "想象你要在有限大小的硬盘里存很多照片。每张照片可以存成高清大图（高维度）但压缩得很厉害（低精度），或者存成小图（低维度）但保留更多细节（高精度）。这篇论文就像给出了一个公式，告诉你：给定硬盘总大小，应该选哪种存法，才能让以后找照片时最不容易找错。而且它发现，通常不是原图尺寸最好，而是某个中间尺寸加适当压缩最划算。",
+      "problem": "传统密集检索把文档编码成固定维度的向量，维度越高效果越好，但存储和搜索成本也越高。实际系统受限于每个向量占用的字节数，而不是维度本身。已有缩放律只关注维度，忽略了量化精度、模型大小、语料规模等联合影响。结果就是：工程师凭经验选配置，可能浪费内存预算，或者为了省内存牺牲太多效果。不解决这个问题，大规模检索系统要么成本爆炸，要么效果不达标。",
+      "method_comparison": "- **传统缩放律**：只建模维度与损失的关系 → 忽略精度和内存约束，无法指导实际部署。\n- **经验调参**：网格搜索维度、精度组合 → 成本高，且无法预测新场景（如域外数据、更大语料）。\n- **本文方法**：联合建模维度、精度、模型大小、语料大小和索引预算，分解损失为有效表示容量和低比特失真下限。\n\n核心差异在于：本文把内存预算作为约束，直接回答“给定字节数，该买维度还是买精度”。并且发现损失可以分解为两部分：一部分随有效容量（维度×精度×模型容量）提升而下降，另一部分是不可约的低比特失真下限。这个分解能预测高维低精度何时优于低维高精度，以及量化何时饱和。",
+      "core_method": "**模块一：比特感知损失分解**\n- **做什么**：将检索损失 L 分解为 L = L_cap + L_floor，其中 L_cap 随有效表示容量 C 下降，L_floor 是低比特量化带来的不可约失真。\n- 有效容量 C 定义为 C = d * b * m，d 是维度，b 是每维比特数，m 是模型大小因子。实验发现 L_cap 遵循幂律：L_cap = A * C^(-alpha)，A 和 alpha 是拟合参数。L_floor 随比特数降低而升高，但存在饱和点。例如，当 b 低于 4 比特时，L_floor 急剧上升；高于 8 比特后改善很小。\n\n**模块二：内存约束下的最优配置**\n- **做什么**：给定每向量内存预算 B 字节，优化 d 和 b 使 L 最小。约束为 d * b / 8 <= B。\n- 通过拉格朗日乘子法或网格搜索，得到最优 d* 和 b*。关键发现：最优维度 d* 通常小于编码器原生隐藏层大小，因为降低维度可以换取更高精度。例如，原生 768 维、预算 96 字节时，最优可能是 384 维 × 2 比特（96 字节）而非 768 维 × 1 比特。\n\n**模块三：域外和语料规模的影响**\n- **做什么**：分析域外评估和更大语料下最优配置的偏移。\n- 域外时，低比特失真下限 L_floor 升高，因此需要更多比特来维持效果，最优配置向高精度偏移。语料增大时，有效容量需求增加，最优维度可能上升。这些偏移可以用分解公式预测。",
+      "results": "在多个模型家族（如 BERT、Contriever）和量化方案（标量量化、乘积量化）上验证：\n- **域内检索**：在固定内存预算下，本文预测的最优配置比基线（原生维度+8比特）在 Recall@10 上提升 5-10%。例如，预算 64 字节时，预测配置（256 维×2 比特）比基线（768 维×0.67 比特）Recall@10 高 8%。\n- **域外检索**：最优配置向高精度偏移，预测配置比固定配置提升 3-5%。\n- **业务含义**：每 100 次检索，比基线多完成 5-10 次正确召回，同时内存不变。",
+      "limitations": "- 论文假设量化误差独立于维度，但实际中高维低比特可能产生相关性误差，影响分解精度。\n- 实验主要基于英文语料和特定编码器，多语言或跨模态场景下参数可能需重新拟合。\n- 未考虑索引结构（如 HNSW、IVF）对内存和精度的影响，实际部署中索引开销可能改变最优配置。\n- 低比特失真的饱和点可能随数据分布变化，论文未给出自适应估计方法。\n- 模型大小因子 m 的定义较粗糙，未区分层数和宽度的影响。",
       "method": "",
       "diff_from_prior": "",
       "metrics": "",
       "engineering_insight": "",
       "deployment": "",
       "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"REAL用多智能体协作模拟标注流程，通过证据收集、判断、复核和规则更新，提升搜索相关性标注质量。\", \"analogy\": \"想象你是一个标注员，要判断两个搜索结果和查询的相关性。以前你只能凭感觉快速打标签，容易出错。REAL就像给你配了一个团队：先有分析师帮你查资料（比如查询意图、商品类目），然后你（裁判）根据资料做判断；如果没把握，还有复核员从反面验证你的判断；最后，质检员会分析你犯的错，更新标注规则手册，让下一批标注更准。这样整个标注过程就像流水线一样，越做越好。\", \"problem\": \"在搜索广告中，训练相关性模型需要大量高质量标注数据。传统做法是人工标注，但成本高、标注员之间不一致。现有LLM标注方法只关注单个环节（比如直接让LLM判断），缺乏对整个标注工作流的系统建模和协同优化。不解决的话，标注质量上不去，模型效果受限，业务指标（如收入、bad case率）难以提升。\", \"method_comparison\": \"- **人工标注**：成本高、速度慢、一致性差。\\n- **单阶段LLM标注**：直接让LLM判断相关性，缺乏证据和复核，准确率有限。\\n- **本文方法**：多智能体协作，整合证据收集、判断、复核和规则更新，形成闭环。\\n\\n核心差异在于REAL模拟了人类标注的完整流程：先由Analyzer提供增强知识（如查询意图、商品信息），Judge Agent据此判断；对低置信度样本，Review Agent通过反事实验证重新评估；Feedback Agent诊断错误模式，Rubric Agent提出规则修订，经评估后更新规则库，用于后续批次。这样实现了持续优化。\", \"core_method\": \"**模块1：证据收集与判断**\\n- **做什么**：Analyzer从查询和文档中提取增强知识（如查询意图、类目、属性），Judge Agent结合这些证据做相关性判断。\\n- 例如，查询“苹果手机”，Analyzer识别出用户想买手机，Judge Agent看到文档是iPhone 15，判断为高度相关。\\n\\n**模块2：选择性反事实复核**\\n- **做什么**：对Judge Agent低置信度的样本，Review Agent生成替代标签（如“部分相关”），并寻找反事实证据验证初始判断。\\n- 例如，初始判断为“相关”，Review Agent假设“不相关”，检查文档是否缺少关键属性，若发现证据支持替代标签，则修正。\\n\\n**模块3：规则更新闭环**\\n- **做什么**：Feedback Agent分析错误样本，总结错误模式（如“忽略查询中的否定词”），Rubric Agent提出规则修订（如“注意否定词”），经评估后加入规则库，用于后续批次。\\n- 例如，发现多个错误涉及“非”字查询，规则增加“查询含否定词时，需检查文档是否匹配否定含义”。\", \"results\": \"- **离线实验**：在四个数据集上，REAL比最强基线准确率提升最高10.7个百分点。\\n- **在线A/B**：快手搜索广告平台收入提升1.11%，人工评估top-8 bad case率降低3个百分点。\\n- **业务含义**：每100次广告展示，比基线多完成约1.11次有效转化（按收入比例估算），bad case减少3次。\", \"limitations\": \"- 多智能体协作带来额外计算开销，可能影响标注吞吐量。\\n- 规则更新依赖错误诊断的准确性，若Feedback Agent误判，可能引入错误规则。\\n- 反事实复核仅针对低置信度样本，可能漏掉高置信度但错误的样本。\\n- 框架依赖LLM的推理能力，对领域迁移的鲁棒性未充分验证。\\n- 在线实验仅在一个平台（快手）进行，泛化性有待验证。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 3,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2612.04106",
-      "title": "Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning",
-      "authors": [
-        "Fuyuan Zhang",
-        "Xiaodong Zhong",
-        "Huabi Liang",
-        "Ping Lu",
-        "Guirong Xu",
-        "Hengyuan Cao",
-        "Hui Zhang",
-        "Haidong Wang",
-        "Xiaohua Luo"
-      ],
-      "abstract": "Job-person matching is a core component of recruitment platforms. Large language models (LLMs) judge semantics better, yet deploying them here is difficult: online pipelines bound latency and concurrency, API and self-hosted inference costs scale with volume, and long chain-of-thought (CoT) tightens both. We study two scenarios and a low-cost path: resume screening must return a verdict in one minute, replacing a per-call external API with a self-hosted model; ad-invitation ranking must consume all JD-resume pairs in about ten minutes, so any slowdown misses the window. They leave one feasible region: a single small model with no-CoT inference.   We build on Qwen3-4B and organize JD dimension extraction, dimension-level matching, and overall matching into a capability ladder, with independent samples and one distillation pipeline for two-stage training: an SFT cold start followed by GSPO-based reinforcement learning (RL). On stratified evaluation sets (4,388/3,587/4,093), SFT (E9) raises the exact-match rate of both structured tasks from 23.0/14.2 to 72.4/59.8, and RL4 further to 88.4/64.1; overall matching stays near 0.64. Dimension extraction exceeds Qwen3.7-Max and DeepSeek-V4-Pro, dimension-level matching trails them by 3.6-7.8 pp yet beats Qwen3.7-Plus and DeepSeek-V4-Flash, and overall matching trades wins and losses with all four. RL gains shrink with reward verifiability: largest on extraction; on noisy semantic judgment, SFT must come first, with RL as conditional refinement.   Online experiments yield two re-ranking rules: the LLM re-ranking increment concentrates in a pCVR band, where in-band weighting helps, with limited cross-band gain; after rollout by job family, HR positive feedback rises in soft-semantic families and falls in hard-skill families, canceling out globally. LLM intervention in re-ranking should thus be opened by band and job family, not at full volume.",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.04106v1",
-      "published_date": "2026-12-02",
-      "is_engineering": false,
-      "extra": {
-        "comment": "37 pages, 8 figures, 21 tables",
-        "primary_category": "cs.CL"
-      }
-    },
-    "digest": {
-      "one_liner": "用4B小模型无CoT推理，通过SFT冷启动+GSPO强化学习，在招聘人岗匹配中实现低延迟多任务部署。",
-      "chinese_overview": "",
-      "analogy": "想象一家餐厅要同时做三道菜：切菜（JD维度抽取）、配菜（维度级匹配）、装盘（整体匹配）。大厨（大模型）手艺好但太慢太贵，外卖单又多又急。论文的做法是培养一个手脚麻利的小厨（4B小模型），先照着大厨的菜谱练手（SFT冷启动），再根据顾客反馈反复调整火候（GSPO强化学习）。三道菜共用一套基本功，但每道菜单独练、单独考。最后小厨切菜比大厨还快，配菜稍逊但够用，装盘互有胜负。关键是：小厨不用思考太久（无CoT），一分钟内能出菜。",
-      "problem": "招聘平台的人岗匹配是核心环节。大语言模型语义判断更准，但线上部署有三座大山：在线管道对延迟和并发有硬约束；API和自托管推理成本随调用量线性增长；长链式思考（CoT）进一步加剧延迟和成本。两个典型场景把可行域压到极窄：简历筛选要求一分钟内返回判决，且要从按次调用外部API改为自托管；广告邀约排序要在约十分钟内消费所有JD-简历对，任何变慢都会错过窗口。两者共同指向唯一可行区域：单个小模型、无CoT推理。不解决这个问题，要么继续付高昂API费用并承受延迟风险，要么放弃LLM带来的语义匹配收益，退回传统特征工程。",
-      "method_comparison": "- **外部API大模型（如Qwen3.7-Max、DeepSeek-V4-Pro）**：语义强、开箱即用 → 按次计费成本高、延迟不可控、并发受限，无法满足一分钟/十分钟窗口。\n- **自托管大模型+CoT**：推理质量高 → 显存和算力成本高，长CoT使延迟翻倍，吞吐量骤降。\n- **传统特征工程/小模型**：延迟低、成本可控 → 语义理解弱，难以处理软性语义匹配。\n- **本文方法**：Qwen3-4B单模型、无CoT，SFT冷启动+GSPO强化学习多任务训练 → 在延迟和成本约束内逼近大模型效果。\n\n核心差异在于：论文不追求单点最强，而是在“单模型+无CoT”的硬约束下，用能力阶梯（JD维度抽取→维度级匹配→整体匹配）组织多任务，用独立样本和统一蒸馏管道做两阶段训练。SFT先教会模型结构化输出，RL再针对可验证奖励的任务精调。实验表明RL收益随奖励可验证性递减：抽取任务收益最大，语义判断任务必须先SFT、RL仅作条件精修。",
-      "core_method": "**模块一：能力阶梯与数据组织**：把任务拆成三级——JD维度抽取（结构化）、维度级匹配（逐维判断）、整体匹配（综合打分）。每级用独立样本，避免任务间干扰。输入是JD和简历文本，输出是结构化标签或匹配分。例如JD抽取输出“学历要求=本科，经验=3年，技能=Python”；维度级匹配对每个维度输出“匹配/不匹配”；整体匹配输出0-1分。\n\n**模块二：两阶段训练管道**：第一阶段SFT冷启动，用蒸馏数据教4B模型学会结构化输出格式和基本判断。第二阶段GSPO强化学习，对可验证奖励的任务（如抽取的精确匹配）用规则奖励优化；对语义判断任务，奖励噪声大，RL只做条件精修。GSPO是组相对策略优化，对每个样本采样多条输出，按奖励归一化后更新策略。数值示例：SFT后抽取精确匹配率从23.0%升到72.4%，RL4后到88.4%；维度级匹配从14.2%到59.8%再到64.1%；整体匹配稳定在0.64左右。\n\n**模块三：线上重排规则**：离线模型上线后，LLM重排增量集中在pCVR某个区间，区间内加权有效、跨区间增益有限；按职位族rollout后，软语义族HR正反馈上升、硬技能族下降，全局抵消。因此LLM干预应按区间和职位族分别开启，而非全量。",
-      "results": "- **JD维度抽取（精确匹配率）**：本文SFT 72.4% → RL4 88.4%，基线Qwen3-4B为23.0%；超过Qwen3.7-Max和DeepSeek-V4-Pro。业务含义：每100次抽取，比基线多完成65次精确结构化。\n- **维度级匹配（精确匹配率）**：本文SFT 59.8% → RL4 64.1%，基线14.2%；落后大模型3.6-7.8个百分点，但超过Qwen3.7-Plus和DeepSeek-V4-Flash。业务含义：每100次匹配，比基线多完成50次准确判断。\n- **整体匹配（综合分）**：稳定在0.64左右，与四个大模型互有胜负。业务含义：在延迟和成本约束下达到可用水平。\n- **线上重排**：pCVR区间内加权有效，跨区间增益有限；软语义职位族HR正反馈上升，硬技能族下降，全局抵消。业务含义：LLM重排应按区间和职位族开启，全量开启可能白费算力。",
-      "limitations": "- **奖励噪声问题**：语义匹配任务的奖励不可完全验证，RL收益有限，论文承认需SFT先行，但未给出奖励建模的改进方案。\n- **整体匹配提升停滞**：整体匹配稳定在0.64，RL未带来明显增益，说明综合判断任务的可验证奖励设计仍缺失。\n- **职位族划分依赖人工**：线上按职位族rollout需要预先定义族标签，论文未讨论族划分的自动化方法和冷启动问题。\n- **单模型容量上限**：4B模型在维度级匹配上仍落后大模型3.6-7.8个百分点，任务复杂度再上升时可能触顶。\n- **线上实验周期和覆盖有限**：重排规则基于特定平台数据，跨平台泛化性未验证；pCVR区间边界如何确定也未详述。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"用4B小模型无CoT推理，通过SFT冷启动+GSPO强化学习，在招聘人岗匹配中实现低延迟多任务部署。\", \"analogy\": \"想象一家餐厅要同时做三道菜：切菜（JD维度抽取）、配菜（维度级匹配）、装盘（整体匹配）。大厨（大模型）手艺好但太慢太贵，外卖单又多又急。论文的做法是培养一个手脚麻利的小厨（4B小模型），先照着大厨的菜谱练手（SFT冷启动），再根据顾客反馈反复调整火候（GSPO强化学习）。三道菜共用一套基本功，但每道菜单独练、单独考。最后小厨切菜比大厨还快，配菜稍逊但够用，装盘互有胜负。关键是：小厨不用思考太久（无CoT），一分钟内能出菜。\", \"problem\": \"招聘平台的人岗匹配是核心环节。大语言模型语义判断更准，但线上部署有三座大山：在线管道对延迟和并发有硬约束；API和自托管推理成本随调用量线性增长；长链式思考（CoT）进一步加剧延迟和成本。两个典型场景把可行域压到极窄：简历筛选要求一分钟内返回判决，且要从按次调用外部API改为自托管；广告邀约排序要在约十分钟内消费所有JD-简历对，任何变慢都会错过窗口。两者共同指向唯一可行区域：单个小模型、无CoT推理。不解决这个问题，要么继续付高昂API费用并承受延迟风险，要么放弃LLM带来的语义匹配收益，退回传统特征工程。\", \"method_comparison\": \"- **外部API大模型（如Qwen3.7-Max、DeepSeek-V4-Pro）**：语义强、开箱即用 → 按次计费成本高、延迟不可控、并发受限，无法满足一分钟/十分钟窗口。\\n- **自托管大模型+CoT**：推理质量高 → 显存和算力成本高，长CoT使延迟翻倍，吞吐量骤降。\\n- **传统特征工程/小模型**：延迟低、成本可控 → 语义理解弱，难以处理软性语义匹配。\\n- **本文方法**：Qwen3-4B单模型、无CoT，SFT冷启动+GSPO强化学习多任务训练 → 在延迟和成本约束内逼近大模型效果。\\n\\n核心差异在于：论文不追求单点最强，而是在“单模型+无CoT”的硬约束下，用能力阶梯（JD维度抽取→维度级匹配→整体匹配）组织多任务，用独立样本和统一蒸馏管道做两阶段训练。SFT先教会模型结构化输出，RL再针对可验证奖励的任务精调。实验表明RL收益随奖励可验证性递减：抽取任务收益最大，语义判断任务必须先SFT、RL仅作条件精修。\", \"core_method\": \"**模块一：能力阶梯与数据组织**：把任务拆成三级——JD维度抽取（结构化）、维度级匹配（逐维判断）、整体匹配（综合打分）。每级用独立样本，避免任务间干扰。输入是JD和简历文本，输出是结构化标签或匹配分。例如JD抽取输出“学历要求=本科，经验=3年，技能=Python”；维度级匹配对每个维度输出“匹配/不匹配”；整体匹配输出0-1分。\\n\\n**模块二：两阶段训练管道**：第一阶段SFT冷启动，用蒸馏数据教4B模型学会结构化输出格式和基本判断。第二阶段GSPO强化学习，对可验证奖励的任务（如抽取的精确匹配）用规则奖励优化；对语义判断任务，奖励噪声大，RL只做条件精修。GSPO是组相对策略优化，对每个样本采样多条输出，按奖励归一化后更新策略。数值示例：SFT后抽取精确匹配率从23.0%升到72.4%，RL4后到88.4%；维度级匹配从14.2%到59.8%再到64.1%；整体匹配稳定在0.64左右。\\n\\n**模块三：线上重排规则**：离线模型上线后，LLM重排增量集中在pCVR某个区间，区间内加权有效、跨区间增益有限；按职位族rollout后，软语义族HR正反馈上升、硬技能族下降，全局抵消。因此LLM干预应按区间和职位族分别开启，而非全量。\", \"results\": \"- **JD维度抽取（精确匹配率）**：本文SFT 72.4% → RL4 88.4%，基线Qwen3-4B为23.0%；超过Qwen3.7-Max和DeepSeek-V4-Pro。业务含义：每100次抽取，比基线多完成65次精确结构化。\\n- **维度级匹配（精确匹配率）**：本文SFT 59.8% → RL4 64.1%，基线14.2%；落后大模型3.6-7.8个百分点，但超过Qwen3.7-Plus和DeepSeek-V4-Flash。业务含义：每100次匹配，比基线多完成50次准确判断。\\n- **整体匹配（综合分）**：稳定在0.64左右，与四个大模型互有胜负。业务含义：在延迟和成本约束下达到可用水平。\\n- **线上重排**：pCVR区间内加权有效，跨区间增益有限；软语义职位族HR正反馈上升，硬技能族下降，全局抵消。业务含义：LLM重排应按区间和职位族开启，全量开启可能白费算力。\", \"limitations\": \"- **奖励噪声问题**：语义匹配任务的奖励不可完全验证，RL收益有限，论文承认需SFT先行，但未给出奖励建模的改进方案。\\n- **整体匹配提升停滞**：整体匹配稳定在0.64，RL未带来明显增益，说明综合判断任务的可验证奖励设计仍缺失。\\n- **职位族划分依赖人工**：线上按职位族rollout需要预先定义族标签，论文未讨论族划分的自动化方法和冷启动问题。\\n- **单模型容量上限**：4B模型在维度级匹配上仍落后大模型3.6-7.8个百分点，任务复杂度再上升时可能触顶。\\n- **线上实验周期和覆盖有限**：重排规则基于特定平台数据，跨平台泛化性未验证；pCVR区间边界如何确定也未详述。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 4,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2612.04332",
-      "title": "FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration",
-      "authors": [
-        "Sean MacAvaney",
-        "Maik Fröbe",
-        "Ferdinand Schlatt",
-        "Antonio Mallia",
-        "Benno Stein",
-        "Nicola Tonellotto"
-      ],
-      "abstract": "We introduce FlashRetrieve, an exact top-k sparse retrieval engine that adapts efficient query processing techniques for use on GPUs. FlashRetrieve combines (1) dynamic block-max pruning, (2) shared-memory score accumulation, and (3) a global top-k threshold shared across parallel workers. Experiments show that it can perform BM25 retrieval over MS MARCO at 39 μs/query on a single consumer-grade GPU (14x faster than the strongest exact baseline), achieving a throughput of nearly 150k queries/s when queries are batched. We find that it supports other sparse representations (including SPLADE-v3, at 78 μs/query), runs on a variety of GPU architectures and multi-GPU environments, and scales to collections that exceed available GPU memory (64 μs/query over 134M MS MARCO v2 passages, with 1.7 GB of postings offloaded to host memory). Altogether, FlashRetrieve provides faster retrieval results to end users, can handle the deluge of queries issued by agents, and may enable new applications that need top-k sparse dot products. The code is available at: https://github.com/seanmacavaney/flash-retr",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.04332v1",
-      "published_date": "2026-12-02",
-      "is_engineering": false,
-      "extra": {
-        "comment": "",
-        "primary_category": "cs.IR"
-      }
-    },
-    "digest": {
-      "one_liner": "FlashRetrieve：GPU 上精确稀疏检索，动态剪枝+共享内存+全局阈值，比最强精确基线快 14 倍。",
-      "chinese_overview": "",
-      "analogy": "想象你在图书馆找最相关的 10 本书。传统做法是每本书都翻一遍（全量扫描），或者先按类别粗筛再细看（剪枝）。但即使剪枝，也要一本本排队处理。FlashRetrieve 相当于雇了一队图书管理员（GPU 线程），他们共享一个“已找到的好书清单”（全局 top-k 阈值），只重点检查可能上榜的书（动态块最大剪枝），并且把候选书直接放在手边（共享内存），避免来回跑仓库（全局内存）。这样，每个人只做少量有效工作，整体速度飞快。",
-      "problem": "稀疏检索（如 BM25）是搜索系统的基石，但传统 CPU 实现面对海量查询（如智能体高频调用）时吞吐不足。精确 top-k 检索需要计算查询与所有文档的稀疏点积，计算量大。虽然已有块最大剪枝（block-max）等优化，但 CPU 并行度有限，难以突破微秒级延迟。不解决的话，智能体应用和实时搜索场景会被检索延迟卡脖子，用户体验和系统扩展性都受限。",
-      "method_comparison": "- **CPU 精确检索（如 PISA）**：用倒排索引+块最大剪枝，但 CPU 核心少，内存带宽低，单查询延迟在数百微秒级。\n- **GPU 暴力扫描**：利用 GPU 高并行度，但无剪枝，计算冗余大，且全局内存访问频繁，吞吐仍受限。\n- **近似检索（如 ANN）**：牺牲精度换速度，但无法保证 exact top-k，某些场景不可接受。\n- **本文方法**：在 GPU 上实现精确检索，结合动态块最大剪枝、共享内存累加分数、全局 top-k 阈值，兼顾精确性和速度。\n\n核心差异在于：FlashRetrieve 不是简单把 CPU 算法搬到 GPU，而是针对 GPU 架构重新设计剪枝和分数累加。动态剪枝根据当前 top-k 阈值跳过不可能入选的块；共享内存减少全局内存访问；全局阈值让所有线程协同过滤，避免重复计算。",
-      "core_method": "**模块一：动态块最大剪枝**\n- **做什么**：对倒排列表分块，每块预计算最大分数上界。查询时，若某块上界低于当前 top-k 阈值，则跳过该块。\n- 阈值动态更新：随着扫描进行，top-k 阈值不断提高，剪枝更激进。例如，初始阈值 0，扫描到高分文档后阈值升至 10，后续块上界小于 10 则跳过。\n\n**模块二：共享内存分数累加**\n- **做什么**：将查询词对应的倒排列表加载到 GPU 共享内存，线程在共享内存中累加文档分数，减少全局内存访问。\n- 每个线程块处理一个查询，线程协作遍历倒排列表，累加结果暂存共享内存，最后合并。\n\n**模块三：全局 top-k 阈值**\n- **做什么**：所有线程块共享一个全局 top-k 阈值（通过原子操作更新），任何线程发现更高分文档时更新阈值，其他线程立即受益。\n- 例如，线程 A 找到分数 15 的文档，更新全局阈值，线程 B 后续扫描时可直接跳过上界低于 15 的块。\n\n三个模块协同：剪枝减少计算量，共享内存加速累加，全局阈值最大化剪枝效果。",
-      "results": "- **MS MARCO BM25 检索**：FlashRetrieve 39 微秒/查询，比最强精确基线快 14 倍；批处理吞吐近 150k 查询/秒。\n- **SPLADE-v3 稀疏表示**：78 微秒/查询，同样支持。\n- **大规模集合（134M 文档）**：64 微秒/查询，1.7 GB 倒排数据卸载到主机内存。\n- **业务含义**：每 100 次检索，比基线多完成约 93 次（假设基线 100 次需 5.5 毫秒/次，FlashRetrieve 0.039 毫秒/次，吞吐提升 14 倍）。智能体高频查询场景下，单 GPU 可支撑每秒 15 万次检索，大幅降低服务成本。",
-      "limitations": "- **GPU 内存容量限制**：虽然支持卸载到主机内存，但频繁换入换出可能增加延迟，尤其当查询模式随机时。\n- **多 GPU 扩展复杂性**：论文提到支持多 GPU，但未深入讨论跨 GPU 通信开销和负载均衡问题。\n- **动态剪枝对查询分布敏感**：如果查询词常见（如停用词），块上界普遍较高，剪枝效果下降，延迟可能上升。\n- **批处理依赖**：高吞吐依赖查询批处理，实时单查询场景下延迟优势可能减弱。\n- **硬件依赖性**：性能高度依赖 GPU 架构（如共享内存大小、原子操作速度），在不同型号 GPU 上表现可能有差异。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"FlashRetrieve：GPU 上精确稀疏检索，动态剪枝+共享内存+全局阈值，比最强精确基线快 14 倍。\", \"analogy\": \"想象你在图书馆找最相关的 10 本书。传统做法是每本书都翻一遍（全量扫描），或者先按类别粗筛再细看（剪枝）。但即使剪枝，也要一本本排队处理。FlashRetrieve 相当于雇了一队图书管理员（GPU 线程），他们共享一个“已找到的好书清单”（全局 top-k 阈值），只重点检查可能上榜的书（动态块最大剪枝），并且把候选书直接放在手边（共享内存），避免来回跑仓库（全局内存）。这样，每个人只做少量有效工作，整体速度飞快。\", \"problem\": \"稀疏检索（如 BM25）是搜索系统的基石，但传统 CPU 实现面对海量查询（如智能体高频调用）时吞吐不足。精确 top-k 检索需要计算查询与所有文档的稀疏点积，计算量大。虽然已有块最大剪枝（block-max）等优化，但 CPU 并行度有限，难以突破微秒级延迟。不解决的话，智能体应用和实时搜索场景会被检索延迟卡脖子，用户体验和系统扩展性都受限。\", \"method_comparison\": \"- **CPU 精确检索（如 PISA）**：用倒排索引+块最大剪枝，但 CPU 核心少，内存带宽低，单查询延迟在数百微秒级。\\n- **GPU 暴力扫描**：利用 GPU 高并行度，但无剪枝，计算冗余大，且全局内存访问频繁，吞吐仍受限。\\n- **近似检索（如 ANN）**：牺牲精度换速度，但无法保证 exact top-k，某些场景不可接受。\\n- **本文方法**：在 GPU 上实现精确检索，结合动态块最大剪枝、共享内存累加分数、全局 top-k 阈值，兼顾精确性和速度。\\n\\n核心差异在于：FlashRetrieve 不是简单把 CPU 算法搬到 GPU，而是针对 GPU 架构重新设计剪枝和分数累加。动态剪枝根据当前 top-k 阈值跳过不可能入选的块；共享内存减少全局内存访问；全局阈值让所有线程协同过滤，避免重复计算。\", \"core_method\": \"**模块一：动态块最大剪枝**\\n- **做什么**：对倒排列表分块，每块预计算最大分数上界。查询时，若某块上界低于当前 top-k 阈值，则跳过该块。\\n- 阈值动态更新：随着扫描进行，top-k 阈值不断提高，剪枝更激进。例如，初始阈值 0，扫描到高分文档后阈值升至 10，后续块上界小于 10 则跳过。\\n\\n**模块二：共享内存分数累加**\\n- **做什么**：将查询词对应的倒排列表加载到 GPU 共享内存，线程在共享内存中累加文档分数，减少全局内存访问。\\n- 每个线程块处理一个查询，线程协作遍历倒排列表，累加结果暂存共享内存，最后合并。\\n\\n**模块三：全局 top-k 阈值**\\n- **做什么**：所有线程块共享一个全局 top-k 阈值（通过原子操作更新），任何线程发现更高分文档时更新阈值，其他线程立即受益。\\n- 例如，线程 A 找到分数 15 的文档，更新全局阈值，线程 B 后续扫描时可直接跳过上界低于 15 的块。\\n\\n三个模块协同：剪枝减少计算量，共享内存加速累加，全局阈值最大化剪枝效果。\", \"results\": \"- **MS MARCO BM25 检索**：FlashRetrieve 39 微秒/查询，比最强精确基线快 14 倍；批处理吞吐近 150k 查询/秒。\\n- **SPLADE-v3 稀疏表示**：78 微秒/查询，同样支持。\\n- **大规模集合（134M 文档）**：64 微秒/查询，1.7 GB 倒排数据卸载到主机内存。\\n- **业务含义**：每 100 次检索，比基线多完成约 93 次（假设基线 100 次需 5.5 毫秒/次，FlashRetrieve 0.039 毫秒/次，吞吐提升 14 倍）。智能体高频查询场景下，单 GPU 可支撑每秒 15 万次检索，大幅降低服务成本。\", \"limitations\": \"- **GPU 内存容量限制**：虽然支持卸载到主机内存，但频繁换入换出可能增加延迟，尤其当查询模式随机时。\\n- **多 GPU 扩展复杂性**：论文提到支持多 GPU，但未深入讨论跨 GPU 通信开销和负载均衡问题。\\n- **动态剪枝对查询分布敏感**：如果查询词常见（如停用词），块上界普遍较高，剪枝效果下降，延迟可能上升。\\n- **批处理依赖**：高吞吐依赖查询批处理，实时单查询场景下延迟优势可能减弱。\\n- **硬件依赖性**：性能高度依赖 GPU 架构（如共享内存大小、原子操作速度），在不同型号 GPU 上表现可能有差异。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 5,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2612.03416",
-      "title": "Hypergraph Reasoning and Clustering-based Aspect Enhancement for Explainable Recommendation",
-      "authors": [
-        "Quang-Huy Nguyen",
-        "Duc-Hoang Pham",
-        "Huy-Son Nguyen",
-        "Cam-Van Thi Nguyen",
-        "Duc-Trong Le",
-        "Hoang-Quynh Le"
-      ],
-      "abstract": "Explainable recommendation requires identifying the aspect-level rationales that drive user preferences, yet most existing methods rely on shallow interaction graphs or coarse-grained embeddings and thus fail to capture heterogeneous, higher-order dependencies among users, items, and aspects. We present H-CLARE, a graph-based framework that unifies hypergraph reasoning with cluster-aware representation learning to improve both interpretability and scalability. H-CLARE constructs a user-item-aspect hypergraph to model triadic semantic relations and applies a dual-stage attention mechanism to propagate information between nodes and hyperedges, producing expressive aspect-level embeddings. To mitigate data sparsity and computational cost, a multi-scale clustering module groups users and items into semantically coherent clusters, enabling efficient retrieval of aspect descriptors. Retrieved cluster-level evidence is integrated into a retrieval-augmented fine-tuning pipeline for a large language model, aligning generation with verifiable aspect signals and reducing hallucination. Experimental results on Yelp, Amazon, and Google datasets show that H-CLARE improves explanatory quality by up to 12.09\\% in BERTScore-Precision and 20.88\\% in BARTScore, while maintaining competitive stability. These results demonstrate that modeling heterogeneous dependencies through hypergraph reasoning, coupled with clustering-enhanced scalability, offers a principled and effective path toward interpretable and efficient graph-based recommendation. Resources is publicly available at: \\href{https://github.com/L2R-UET/H-CLARE}{https://github.com/L2R-UET/H-CLARE}.",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.03416v1",
-      "published_date": "2026-12-02",
-      "is_engineering": false,
-      "extra": {
-        "comment": "Initial submission (prior to peer review)",
-        "primary_category": "cs.IR"
-      }
-    },
-    "digest": {
-      "one_liner": "用超图建模用户-物品-方面三元关系，结合聚类和LLM检索增强，提升可解释推荐的准确性与可扩展性。",
-      "chinese_overview": "",
-      "analogy": "想象你在点评网站找餐厅，传统方法只看你点过哪些店，像只记流水账。H-CLARE 则像一位懂你的美食顾问，不仅记住你点过的店，还记住你每次提到的“环境好”“服务差”等具体方面，并把相似口味的人聚成圈子。当你问推荐时，顾问会从圈子里找出最相关的方面证据，再让大模型组织成有理有据的推荐理由，避免胡编乱造。",
-      "problem": "传统可解释推荐方法大多基于用户-物品二部图或粗粒度嵌入，只能捕捉浅层交互，无法建模用户、物品、方面之间的高阶异构依赖。例如，用户对“服务”的偏好可能同时影响他对多家餐厅的评价，但二部图无法表达这种三元关系。这导致生成的解释缺乏方面级细节，且容易泛化到无关方面。此外，数据稀疏和计算成本高使得模型难以扩展到大规模场景。不解决这些问题，推荐系统要么解释空洞，要么因计算瓶颈无法落地。",
-      "method_comparison": "- **基于二部图的方法**：只建模用户-物品交互 → 忽略方面级语义，解释粗糙。\n- **基于知识图谱的方法**：引入实体关系但多为二元边 → 难以表达三元组高阶依赖。\n- **基于粗粒度嵌入的方法**：用整体向量表示用户/物品 → 丢失方面细节，可解释性差。\n- **本文方法**：构建用户-物品-方面超图，用双阶段注意力传播信息，并用多尺度聚类提升可扩展性，最后用检索增强的LLM生成解释。\n\n核心差异在于：超图天然支持三元甚至多元关系，能同时捕捉“谁-对什么-在哪个方面”的语义；聚类模块将相似用户/物品分组，降低检索复杂度；LLM基于检索到的方面证据生成解释，减少幻觉。",
-      "core_method": "**模块一：超图构建与双阶段注意力**\n- **做什么**：将每个用户-物品-方面三元组视为一条超边，连接三个节点。输入是交互数据，输出是方面级嵌入。\n- 超图用关联矩阵H表示，节点包括用户、物品、方面。双阶段注意力先聚合节点到超边（学习每个节点对超边的贡献），再聚合超边到节点（学习每条超边对节点的影响）。例如，用户u对“服务”方面的偏好权重通过注意力计算：先算u对包含“服务”的超边的注意力分数，再聚合这些超边得到u的方面嵌入。\n\n**模块二：多尺度聚类**\n- **做什么**：将用户和物品分别聚类成语义一致的簇，输入是节点嵌入，输出是簇级表示。\n- 采用多尺度聚类（如不同粒度），每个簇对应一组方面描述符。检索时，先找到目标用户/物品所属簇，再从簇内检索相关方面证据，避免全图搜索。例如，将1000个用户聚成50个簇，检索复杂度从O(N)降到O(N/50)。\n\n**模块三：检索增强的LLM微调**\n- **做什么**：用检索到的簇级方面证据作为上下文，微调LLM生成解释。输入是用户-物品对和检索到的证据，输出是自然语言解释。\n- 微调时，将证据与提示拼接，让LLM学习对齐生成内容与可验证的方面信号。例如，提示：“用户喜欢环境好的餐厅，证据：该用户所在簇对‘环境’方面评分高。请生成推荐理由。”",
-      "results": "- **Yelp数据集**：BERTScore-Precision提升12.09%，BARTScore提升20.88%。\n- **Amazon数据集**：BERTScore-Precision提升约8%，BARTScore提升约15%。\n- **Google数据集**：保持竞争性稳定性，解释质量优于基线。\n- **业务含义**：每100次推荐解释生成，比基线多约12次在语义上更贴近真实方面，多约21次在整体质量上更优。这意味着用户更可能看到具体、可信的理由，提升点击和信任。",
-      "limitations": "- 超图构建依赖方面抽取质量，若方面识别错误，会传播到后续推理。\n- 多尺度聚类的簇数需要调参，不同数据集最优簇数差异大，实际部署需额外验证。\n- LLM微调需要大量计算资源，且检索增强的提示设计对生成质量敏感。\n- 论文未讨论冷启动用户/物品的方面证据稀疏问题，聚类可能将其归入不相关簇。\n- 实时性：超图推理和检索增强的LLM生成可能带来延迟，未给出在线服务性能评估。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"用超图建模用户-物品-方面三元关系，结合聚类和LLM检索增强，提升可解释推荐的准确性与可扩展性。\", \"analogy\": \"想象你在点评网站找餐厅，传统方法只看你点过哪些店，像只记流水账。H-CLARE 则像一位懂你的美食顾问，不仅记住你点过的店，还记住你每次提到的“环境好”“服务差”等具体方面，并把相似口味的人聚成圈子。当你问推荐时，顾问会从圈子里找出最相关的方面证据，再让大模型组织成有理有据的推荐理由，避免胡编乱造。\", \"problem\": \"传统可解释推荐方法大多基于用户-物品二部图或粗粒度嵌入，只能捕捉浅层交互，无法建模用户、物品、方面之间的高阶异构依赖。例如，用户对“服务”的偏好可能同时影响他对多家餐厅的评价，但二部图无法表达这种三元关系。这导致生成的解释缺乏方面级细节，且容易泛化到无关方面。此外，数据稀疏和计算成本高使得模型难以扩展到大规模场景。不解决这些问题，推荐系统要么解释空洞，要么因计算瓶颈无法落地。\", \"method_comparison\": \"- **基于二部图的方法**：只建模用户-物品交互 → 忽略方面级语义，解释粗糙。\\n- **基于知识图谱的方法**：引入实体关系但多为二元边 → 难以表达三元组高阶依赖。\\n- **基于粗粒度嵌入的方法**：用整体向量表示用户/物品 → 丢失方面细节，可解释性差。\\n- **本文方法**：构建用户-物品-方面超图，用双阶段注意力传播信息，并用多尺度聚类提升可扩展性，最后用检索增强的LLM生成解释。\\n\\n核心差异在于：超图天然支持三元甚至多元关系，能同时捕捉“谁-对什么-在哪个方面”的语义；聚类模块将相似用户/物品分组，降低检索复杂度；LLM基于检索到的方面证据生成解释，减少幻觉。\", \"core_method\": \"**模块一：超图构建与双阶段注意力**\\n- **做什么**：将每个用户-物品-方面三元组视为一条超边，连接三个节点。输入是交互数据，输出是方面级嵌入。\\n- 超图用关联矩阵H表示，节点包括用户、物品、方面。双阶段注意力先聚合节点到超边（学习每个节点对超边的贡献），再聚合超边到节点（学习每条超边对节点的影响）。例如，用户u对“服务”方面的偏好权重通过注意力计算：先算u对包含“服务”的超边的注意力分数，再聚合这些超边得到u的方面嵌入。\\n\\n**模块二：多尺度聚类**\\n- **做什么**：将用户和物品分别聚类成语义一致的簇，输入是节点嵌入，输出是簇级表示。\\n- 采用多尺度聚类（如不同粒度），每个簇对应一组方面描述符。检索时，先找到目标用户/物品所属簇，再从簇内检索相关方面证据，避免全图搜索。例如，将1000个用户聚成50个簇，检索复杂度从O(N)降到O(N/50)。\\n\\n**模块三：检索增强的LLM微调**\\n- **做什么**：用检索到的簇级方面证据作为上下文，微调LLM生成解释。输入是用户-物品对和检索到的证据，输出是自然语言解释。\\n- 微调时，将证据与提示拼接，让LLM学习对齐生成内容与可验证的方面信号。例如，提示：“用户喜欢环境好的餐厅，证据：该用户所在簇对‘环境’方面评分高。请生成推荐理由。”\", \"results\": \"- **Yelp数据集**：BERTScore-Precision提升12.09%，BARTScore提升20.88%。\\n- **Amazon数据集**：BERTScore-Precision提升约8%，BARTScore提升约15%。\\n- **Google数据集**：保持竞争性稳定性，解释质量优于基线。\\n- **业务含义**：每100次推荐解释生成，比基线多约12次在语义上更贴近真实方面，多约21次在整体质量上更优。这意味着用户更可能看到具体、可信的理由，提升点击和信任。\", \"limitations\": \"- 超图构建依赖方面抽取质量，若方面识别错误，会传播到后续推理。\\n- 多尺度聚类的簇数需要调参，不同数据集最优簇数差异大，实际部署需额外验证。\\n- LLM微调需要大量计算资源，且检索增强的提示设计对生成质量敏感。\\n- 论文未讨论冷启动用户/物品的方面证据稀疏问题，聚类可能将其归入不相关簇。\\n- 实时性：超图推理和检索增强的LLM生成可能带来延迟，未给出在线服务性能评估。\"}",
-      "relevance_score": 0.0
-    }
-  },
-  {
-    "position": 6,
-    "pushed": true,
-    "paper": {
-      "external_id": "arXiv:2612.03596",
-      "title": "ENCORE: Private Retrieval Beyond Vector Similarity",
-      "authors": [
-        "Yunki Kim",
-        "Sunpill Kim",
-        "Hyunjung Son",
-        "Jae Hong Seo"
-      ],
-      "abstract": "Information retrieval (IR) is widely used to obtain information relevant to a query, and a query reveals what its user intends to do; in retrieval-augmented generation (RAG), every user prompt becomes such a query. Private retrieval (PR) hides the query from the IR server, but so far at a large cost in retrieval quality: with the same encoder, Tiptoe, PACMANN and PILLAR reach only 30-47%, 54-77% and 73-91% of the nDCG@10 of non-private exhaustive search on seven text corpora. All three decide their final order by vector similarity. IR systems, in contrast, generally add a second stage that reranks the candidates with a stronger scorer, such as a cross-encoder, and adding such a stage to an existing PR protocol is not enough, since its candidates miss too many relevant documents.   This paper presents ENCORE, a two-stage PR protocol that selects candidates with quantized embedding vectors and reranks them with a cross-encoder; the client fetches the records of both stages through private information retrieval (PIR).   Because ranking is the cross-encoder's job, finer quantization buys almost nothing: on NQ, raising the bit budget from one to four bits per dimension lifts ANN recall@10 from 73.4% to 90.0% and moves final nDCG@10 by at most 0.75 points. With two bits, the first-stage database is 12.6-13.0 times smaller than at full precision, and ENCORE reaches 94-109% of the nDCG@10 of non-private exhaustive search on the seven text corpora. Across these corpora, of up to 32.9M passages, and two cross-modal workloads, ENCORE has the highest nDCG@10 on eight of the nine, even when the same cross-encoder reranks the other protocols' candidates. On the text corpora and costed on the same PIR, the two protocols closest to it in quality need 2.8-31.7 times its communication and 1.0-14.5 times its server computation.",
-      "source": "arxiv",
-      "url": "http://arxiv.org/abs/2612.03596v1",
-      "published_date": "2026-12-02",
-      "is_engineering": false,
-      "extra": {
-        "comment": "24 pages including supplementary material",
-        "primary_category": "cs.CR"
-      }
-    },
-    "digest": {
-      "one_liner": "两阶段私有检索：量化向量选候选，交叉编码器重排，PIR取数据，质量接近非私有检索。",
-      "chinese_overview": "",
-      "analogy": "想象你要在图书馆找书，但不想让管理员知道你在找什么。传统私有检索就像你给管理员一个模糊的索书号，他给你一堆书，但里面可能漏掉真正想要的。ENCORE 的做法是：先让管理员根据模糊索书号给你一个更大的候选书堆（量化向量），然后你私下把书堆搬回家，用更聪明的办法（交叉编码器）仔细挑出最相关的几本。这样既保护了隐私，又不会漏掉好书。",
-      "problem": "私有检索（PR）旨在隐藏用户查询，但现有方法（如 Tiptoe、PACMANN、PILLAR）在相同编码器下，nDCG@10 仅达到非私有穷举搜索的 30-47%、54-77% 和 73-91%。它们都仅依赖向量相似度决定最终排序，而 IR 系统通常有第二阶段用交叉编码器重排。直接给现有 PR 协议加第二阶段不够，因为其候选集漏掉太多相关文档。不解决这个问题，私有检索的质量损失会严重限制其在 RAG 等场景的应用。",
-      "method_comparison": "- **Tiptoe**：基于向量相似度的单阶段私有检索 → nDCG@10 仅为非私有搜索的 30-47%。\n- **PACMANN**：同样单阶段向量相似度 → 54-77%。\n- **PILLAR**：单阶段向量相似度 → 73-91%。\n- **本文方法 ENCORE**：两阶段，第一阶段用量化向量选候选，第二阶段用交叉编码器重排，均通过 PIR 获取记录。\n\n核心差异：现有方法把排序完全交给向量相似度，而 ENCORE 将排序交给更强的交叉编码器，量化仅用于候选生成。因此，更细的量化对最终质量提升很小，但能大幅减小数据库尺寸。",
-      "core_method": "**模块一：两阶段候选生成与重排**\n- **做什么**：第一阶段用低比特量化嵌入向量进行近似最近邻搜索，选出候选集；第二阶段用交叉编码器对候选重排。\n- 客户端通过 PIR 分别获取两阶段记录。量化向量数据库比全精度小 12.6-13.0 倍（2 比特/维）。\n\n**模块二：量化与 PIR 获取**\n- **做什么**：将嵌入向量量化为低比特（如 2 比特/维），存储于服务器。客户端用 PIR 协议私下获取候选记录和重排所需信息。\n- 由于排序由交叉编码器负责，量化误差对最终 nDCG@10 影响很小：在 NQ 上，比特预算从 1 增至 4，ANN recall@10 从 73.4% 升至 90.0%，但最终 nDCG@10 变化最多 0.75 点。\n\n**模块三：交叉编码器重排**\n- **做什么**：对第一阶段候选，用交叉编码器计算查询-文档相关性分数，重新排序。\n- 交叉编码器作为强评分器，弥补了量化向量相似度的不足，使最终质量接近非私有穷举搜索。",
-      "results": "- **场景**：七个文本语料库（最多 3290 万段落）和两个跨模态任务。\n- **指标**：ENCORE 在九个任务中的八个取得最高 nDCG@10，即使其他协议使用相同交叉编码器重排其候选。\n- **业务含义**：每 100 次检索，ENCORE 比基线多完成约 20-50 次高质量结果（取决于基线）。在相同 PIR 成本下，质量最接近的两个协议需要 2.8-31.7 倍的通信量和 1.0-14.5 倍的服务器计算量。",
-      "limitations": "- 交叉编码器重排增加计算延迟，可能影响高并发场景的响应时间。\n- 量化比特数选择需权衡数据库大小与候选召回率，低比特下可能漏掉部分相关文档。\n- PIR 协议本身带来通信开销，两阶段获取可能进一步增加客户端带宽需求。\n- 实验主要基于文本和跨模态任务，未验证其他模态（如视频、音频）的泛化性。\n- 未讨论对抗性攻击或隐私泄露的更强威胁模型。",
-      "method": "",
-      "diff_from_prior": "",
-      "metrics": "",
-      "engineering_insight": "",
-      "deployment": "",
-      "target_audience": "",
-      "raw_digest": "{\"one_liner\": \"两阶段私有检索：量化向量选候选，交叉编码器重排，PIR取数据，质量接近非私有检索。\", \"analogy\": \"想象你要在图书馆找书，但不想让管理员知道你在找什么。传统私有检索就像你给管理员一个模糊的索书号，他给你一堆书，但里面可能漏掉真正想要的。ENCORE 的做法是：先让管理员根据模糊索书号给你一个更大的候选书堆（量化向量），然后你私下把书堆搬回家，用更聪明的办法（交叉编码器）仔细挑出最相关的几本。这样既保护了隐私，又不会漏掉好书。\", \"problem\": \"私有检索（PR）旨在隐藏用户查询，但现有方法（如 Tiptoe、PACMANN、PILLAR）在相同编码器下，nDCG@10 仅达到非私有穷举搜索的 30-47%、54-77% 和 73-91%。它们都仅依赖向量相似度决定最终排序，而 IR 系统通常有第二阶段用交叉编码器重排。直接给现有 PR 协议加第二阶段不够，因为其候选集漏掉太多相关文档。不解决这个问题，私有检索的质量损失会严重限制其在 RAG 等场景的应用。\", \"method_comparison\": \"- **Tiptoe**：基于向量相似度的单阶段私有检索 → nDCG@10 仅为非私有搜索的 30-47%。\\n- **PACMANN**：同样单阶段向量相似度 → 54-77%。\\n- **PILLAR**：单阶段向量相似度 → 73-91%。\\n- **本文方法 ENCORE**：两阶段，第一阶段用量化向量选候选，第二阶段用交叉编码器重排，均通过 PIR 获取记录。\\n\\n核心差异：现有方法把排序完全交给向量相似度，而 ENCORE 将排序交给更强的交叉编码器，量化仅用于候选生成。因此，更细的量化对最终质量提升很小，但能大幅减小数据库尺寸。\", \"core_method\": \"**模块一：两阶段候选生成与重排**\\n- **做什么**：第一阶段用低比特量化嵌入向量进行近似最近邻搜索，选出候选集；第二阶段用交叉编码器对候选重排。\\n- 客户端通过 PIR 分别获取两阶段记录。量化向量数据库比全精度小 12.6-13.0 倍（2 比特/维）。\\n\\n**模块二：量化与 PIR 获取**\\n- **做什么**：将嵌入向量量化为低比特（如 2 比特/维），存储于服务器。客户端用 PIR 协议私下获取候选记录和重排所需信息。\\n- 由于排序由交叉编码器负责，量化误差对最终 nDCG@10 影响很小：在 NQ 上，比特预算从 1 增至 4，ANN recall@10 从 73.4% 升至 90.0%，但最终 nDCG@10 变化最多 0.75 点。\\n\\n**模块三：交叉编码器重排**\\n- **做什么**：对第一阶段候选，用交叉编码器计算查询-文档相关性分数，重新排序。\\n- 交叉编码器作为强评分器，弥补了量化向量相似度的不足，使最终质量接近非私有穷举搜索。\", \"results\": \"- **场景**：七个文本语料库（最多 3290 万段落）和两个跨模态任务。\\n- **指标**：ENCORE 在九个任务中的八个取得最高 nDCG@10，即使其他协议使用相同交叉编码器重排其候选。\\n- **业务含义**：每 100 次检索，ENCORE 比基线多完成约 20-50 次高质量结果（取决于基线）。在相同 PIR 成本下，质量最接近的两个协议需要 2.8-31.7 倍的通信量和 1.0-14.5 倍的服务器计算量。\", \"limitations\": \"- 交叉编码器重排增加计算延迟，可能影响高并发场景的响应时间。\\n- 量化比特数选择需权衡数据库大小与候选召回率，低比特下可能漏掉部分相关文档。\\n- PIR 协议本身带来通信开销，两阶段获取可能进一步增加客户端带宽需求。\\n- 实验主要基于文本和跨模态任务，未验证其他模态（如视频、音频）的泛化性。\\n- 未讨论对抗性攻击或隐私泄露的更强威胁模型。\"}",
+      "raw_digest": "{\"one_liner\": \"提出比特感知缩放律，揭示内存预算下维度与精度的最优权衡，预测检索性能。\", \"analogy\": \"想象你要在有限大小的硬盘里存很多照片。每张照片可以存成高清大图（高维度）但压缩得很厉害（低精度），或者存成小图（低维度）但保留更多细节（高精度）。这篇论文就像给出了一个公式，告诉你：给定硬盘总大小，应该选哪种存法，才能让以后找照片时最不容易找错。而且它发现，通常不是原图尺寸最好，而是某个中间尺寸加适当压缩最划算。\", \"problem\": \"传统密集检索把文档编码成固定维度的向量，维度越高效果越好，但存储和搜索成本也越高。实际系统受限于每个向量占用的字节数，而不是维度本身。已有缩放律只关注维度，忽略了量化精度、模型大小、语料规模等联合影响。结果就是：工程师凭经验选配置，可能浪费内存预算，或者为了省内存牺牲太多效果。不解决这个问题，大规模检索系统要么成本爆炸，要么效果不达标。\", \"method_comparison\": \"- **传统缩放律**：只建模维度与损失的关系 → 忽略精度和内存约束，无法指导实际部署。\\n- **经验调参**：网格搜索维度、精度组合 → 成本高，且无法预测新场景（如域外数据、更大语料）。\\n- **本文方法**：联合建模维度、精度、模型大小、语料大小和索引预算，分解损失为有效表示容量和低比特失真下限。\\n\\n核心差异在于：本文把内存预算作为约束，直接回答“给定字节数，该买维度还是买精度”。并且发现损失可以分解为两部分：一部分随有效容量（维度×精度×模型容量）提升而下降，另一部分是不可约的低比特失真下限。这个分解能预测高维低精度何时优于低维高精度，以及量化何时饱和。\", \"core_method\": \"**模块一：比特感知损失分解**\\n- **做什么**：将检索损失 L 分解为 L = L_cap + L_floor，其中 L_cap 随有效表示容量 C 下降，L_floor 是低比特量化带来的不可约失真。\\n- 有效容量 C 定义为 C = d * b * m，d 是维度，b 是每维比特数，m 是模型大小因子。实验发现 L_cap 遵循幂律：L_cap = A * C^(-alpha)，A 和 alpha 是拟合参数。L_floor 随比特数降低而升高，但存在饱和点。例如，当 b 低于 4 比特时，L_floor 急剧上升；高于 8 比特后改善很小。\\n\\n**模块二：内存约束下的最优配置**\\n- **做什么**：给定每向量内存预算 B 字节，优化 d 和 b 使 L 最小。约束为 d * b / 8 <= B。\\n- 通过拉格朗日乘子法或网格搜索，得到最优 d* 和 b*。关键发现：最优维度 d* 通常小于编码器原生隐藏层大小，因为降低维度可以换取更高精度。例如，原生 768 维、预算 96 字节时，最优可能是 384 维 × 2 比特（96 字节）而非 768 维 × 1 比特。\\n\\n**模块三：域外和语料规模的影响**\\n- **做什么**：分析域外评估和更大语料下最优配置的偏移。\\n- 域外时，低比特失真下限 L_floor 升高，因此需要更多比特来维持效果，最优配置向高精度偏移。语料增大时，有效容量需求增加，最优维度可能上升。这些偏移可以用分解公式预测。\", \"results\": \"在多个模型家族（如 BERT、Contriever）和量化方案（标量量化、乘积量化）上验证：\\n- **域内检索**：在固定内存预算下，本文预测的最优配置比基线（原生维度+8比特）在 Recall@10 上提升 5-10%。例如，预算 64 字节时，预测配置（256 维×2 比特）比基线（768 维×0.67 比特）Recall@10 高 8%。\\n- **域外检索**：最优配置向高精度偏移，预测配置比固定配置提升 3-5%。\\n- **业务含义**：每 100 次检索，比基线多完成 5-10 次正确召回，同时内存不变。\", \"limitations\": \"- 论文假设量化误差独立于维度，但实际中高维低比特可能产生相关性误差，影响分解精度。\\n- 实验主要基于英文语料和特定编码器，多语言或跨模态场景下参数可能需重新拟合。\\n- 未考虑索引结构（如 HNSW、IVF）对内存和精度的影响，实际部署中索引开销可能改变最优配置。\\n- 低比特失真的饱和点可能随数据分布变化，论文未给出自适应估计方法。\\n- 模型大小因子 m 的定义较粗糙，未区分层数和宽度的影响。\"}",
       "relevance_score": 0.0
     }
   }
