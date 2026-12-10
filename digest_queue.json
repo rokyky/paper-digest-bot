@@ -223,7 +223,7 @@
   },
   {
     "position": 6,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.12929",
       "title": "FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems",
