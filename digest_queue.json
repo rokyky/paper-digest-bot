@@ -45,7 +45,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.12810",
       "title": "OPERA Technical Report",
