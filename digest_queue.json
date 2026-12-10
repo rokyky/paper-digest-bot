@@ -185,7 +185,7 @@
   },
   {
     "position": 5,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.13650",
       "title": "When Early Offline Evaluation Rejects Better Conversion Models",
