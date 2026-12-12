@@ -40,7 +40,7 @@
   },
   {
     "position": 2,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.16666",
       "title": "Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance",
