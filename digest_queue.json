@@ -85,7 +85,7 @@
   },
   {
     "position": 3,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.16984",
       "title": "Can Coding Agents Build Search Engines?",
