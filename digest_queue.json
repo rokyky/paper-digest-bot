@@ -135,7 +135,7 @@
   },
   {
     "position": 4,
-    "pushed": false,
+    "pushed": true,
     "paper": {
       "external_id": "arXiv:2612.16568",
       "title": "Beyond Asset Recurrence: Transition-Specific Evaluation for Signed Next-Basket Recommendation",
